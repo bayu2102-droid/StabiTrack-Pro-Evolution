@@ -1,0 +1,1302 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StabiTrack Pro | Monitoring Stabilitas</title>
+<style>
+:root{--navy:#172b4d;--blue:#356df3;--cyan:#eaf1ff;--bg:#f3f6fb;--ink:#23324a;--muted:#718096;--line:#e1e8f2;--white:#fff;--green:#16835d;--amber:#b7791f;--red:#c53030}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,"Segoe UI",Arial,sans-serif}.app{display:flex;min-height:100vh}.side{width:248px;background:var(--navy);color:white;padding:24px 15px;flex-shrink:0}.logo{font-size:23px;font-weight:800;padding:0 12px}.logo em{font-style:normal;color:#80aaff}.tagline{font-size:10px;color:#b9c8df;letter-spacing:1px;padding:5px 12px 24px}.nav{display:grid;gap:5px}.nav button{border:0;background:none;color:#c9d5e7;text-align:left;padding:12px;border-radius:9px;cursor:pointer;font-size:13px}.nav button.active,.nav button:hover{background:#2b436c;color:white}.nav span{display:inline-block;width:25px}.sidefoot{margin:30px 10px;color:#a9bad4;font-size:11px;line-height:1.6}.main{flex:1;min-width:0}.top{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.top h1{font-size:20px;margin:0}.top small{color:var(--muted)}.wrap{padding:26px 30px;max-width:1600px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}.heading h2{font-size:23px;margin:0 0 7px}.heading p{color:var(--muted);margin:0;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #d4deeb;background:white;color:#34445d;padding:9px 13px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:650}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.danger{color:var(--red)}.btn:hover{filter:brightness(.97)}.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-bottom:19px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:12px}.metric{padding:17px}.metric label{font-size:11px;color:var(--muted)}.metric strong{display:block;font-size:27px;margin:8px 0 4px}.metric small{color:var(--muted);font-size:10px}.panel{margin-bottom:18px;overflow:hidden}.ph{padding:16px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.ph h3{margin:0;font-size:14px}.ph small{color:var(--muted)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{padding:12px 15px;border-bottom:1px solid #edf1f6;text-align:left;font-size:12px}th{background:#fafbfd;color:#7a879a;text-transform:uppercase;font-size:10px;letter-spacing:.4px}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fafcff}.pill{display:inline-block;padding:5px 8px;border-radius:30px;font-size:10px;font-weight:700;background:#edf1f6;color:#5b687a}.ok{background:#e4f5ed;color:#16734e}.warn{background:#fff2d6;color:#966311}.bad{background:#fde8e8;color:#b42323}.info{background:#e8efff;color:#245fc4}.bar{height:8px;background:#edf1f7;border-radius:9px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--blue);border-radius:9px}.progresscell{display:flex;align-items:center;gap:8px}.progresscell b{font-size:10px;width:30px}.filters{display:flex;gap:8px;flex-wrap:wrap;padding:13px 17px;border-bottom:1px solid var(--line)}input,select,textarea{font:inherit;font-size:12px;padding:9px 10px;border:1px solid #d9e2ee;border-radius:7px;background:white;color:var(--ink)}.filters input{min-width:210px}.empty{text-align:center;padding:30px;color:var(--muted)}.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}.flow{padding:20px;display:flex;gap:8px;align-items:stretch;overflow:auto}.step{min-width:125px;flex:1;padding:13px;border:1px solid var(--line);border-radius:9px;background:#fbfcfe}.step .n{width:25px;height:25px;border-radius:50%;background:#eaf0ff;color:var(--blue);display:grid;place-items:center;font-weight:700;margin-bottom:9px}.step strong{display:block;font-size:11px;margin-bottom:6px}.step small{font-size:10px;color:var(--muted)}.arrow{align-self:center;color:#91a0b5}.modalbg{display:none;position:fixed;inset:0;background:#13233c88;z-index:5;align-items:center;justify-content:center;padding:15px}.modal{width:min(760px,100%);max-height:92vh;overflow:auto;background:white;border-radius:14px;padding:23px}.modal h2{font-size:19px;margin:0 0 18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#56657b}.field input,.field select,.field textarea{width:100%}.field textarea{min-height:70px}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.reportbody{padding:22px;font-size:12px;line-height:1.7}.reportbody h2{font-size:20px}.reportbody h3{margin:18px 0 7px}.reportbody table{white-space:normal}.reportbody td,.reportbody th{padding:8px}.hint{font-size:11px;color:var(--muted)}
+
+.schedule-metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px}.schedule-metrics .metric{box-shadow:0 4px 14px #18345b12;border:2px solid #e6edf8;padding:16px 19px}.schedule-metrics .metric strong{font-size:34px;color:#173b73}.blue-metric{background:#eaf2ff}.amber-metric{background:#fff5d8}.red-metric{background:#ffe8e8}.green-metric{background:#e5f5d8}.schedule-panel{box-shadow:0 5px 20px #18345b12}.schedule-filters{align-items:center}.schedule-filters input{flex:1;min-width:250px}.schedule-filters select{max-width:220px}.schedule-table th{background:#eaf2ff;color:#19345d;text-transform:none;font-size:11px;white-space:normal;min-width:95px}.schedule-table td{font-size:11px;max-width:200px}.schedule-table .product-cell{font-weight:700;min-width:175px;white-space:normal}.condition-chip{display:inline-block;background:#e8eff8;border-radius:5px;padding:5px 7px;font-weight:700}.notes-cell{white-space:normal;min-width:140px}.schedule-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;color:#718096;font-size:12px}.schedule-pagination>div{display:flex;gap:5px;flex-wrap:wrap}.schedule-pagination .btn{padding:7px 10px}.schedule-pagination .btn:disabled{opacity:.45;cursor:not-allowed}
+
+@media(max-width:1050px){.schedule-metrics{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr}.side{width:210px}.wrap{padding:20px}}
+@media(max-width:650px){.app{display:block}.side{width:100%;padding:14px}.tagline{padding-bottom:10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.sidefoot{display:none}.top{height:58px;padding:0 16px}.wrap{padding:15px}.heading{display:block}.actions{margin-top:13px}.metrics{grid-template-columns:repeat(2,1fr);gap:8px}.metric{padding:13px}.metric strong{font-size:23px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.filters input{width:100%;min-width:0}}
+@media print{.side,.top,.heading .actions,.filters,.btn{display:none!important}.wrap{padding:0}.panel{break-inside:avoid}}
+
+.auto-preview{border:1px solid var(--line,#dce5e1);background:var(--soft,#f7faf8);border-radius:12px;padding:12px}.auto-preview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}.auto-point{display:flex;flex-direction:column;gap:4px;padding:9px;border-radius:9px;background:rgba(255,255,255,.8);border:1px solid var(--line,#dce5e1)}.auto-point b{color:var(--primary,#52796f)}.auto-point span{font-size:12px;color:var(--muted,#687a75)}
+
+.product-group-table table{min-width:680px}.product-summary-row>td{vertical-align:top;padding:14px 12px}.product-details summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:4px;color:var(--navy,#234)}.product-details summary::-webkit-details-marker{display:none}.product-details summary:before{content:none;display:none}.product-details summary strong{font-size:13px}.product-detail-content{padding:14px 0 4px;min-width:900px}.product-info-grid{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:10px;margin-bottom:16px}.product-info-grid>div{background:#f4f7f6;border-radius:8px;padding:9px 11px;display:flex;flex-direction:column;gap:4px}.product-info-grid small{font-size:10px;color:#718096}.product-info-grid b{font-size:11px;color:#334}.product-detail-content h4{margin:12px 0 8px;font-size:13px}.nested-schedule{min-width:1050px}.nested-schedule th,.nested-schedule td{font-size:10px;padding:7px 8px}
+
+/* STABITRACK PRO EVOLUTION — Next Generation dashboard */
+.evo-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.8fr);gap:18px;padding:24px 26px;margin:0 0 17px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(118deg,color-mix(in srgb,var(--navy) 92%,#06101d),color-mix(in srgb,var(--accent) 18%,var(--panel)));box-shadow:0 12px 32px #0002}
+.evo-hero:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:12%;top:-220px;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);box-shadow:0 0 0 28px color-mix(in srgb,var(--accent) 5%,transparent),0 0 0 58px color-mix(in srgb,var(--accent) 4%,transparent);pointer-events:none}
+.evo-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--accent);text-transform:uppercase}.evo-hero h2{font-size:clamp(23px,3vw,34px);letter-spacing:-.8px;margin:8px 0;color:#fff}.evo-hero p{font-size:12px;line-height:1.7;color:#b8c8df;max-width:580px;margin:0}.evo-hero-side{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:center;z-index:1}.evo-mini{padding:12px;border:1px solid #ffffff20;border-radius:11px;background:#07111dbb;min-width:0}.evo-mini small{display:block;color:#91a4c2;font-size:10px}.evo-mini b{display:block;color:#fff;font-size:21px;margin-top:5px}.evo-mini em{font-style:normal;color:var(--accent);font-size:10px}
+.evo-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 10px}.evo-section-title h3{margin:0;font-size:14px}.evo-section-title small{color:var(--muted);font-size:10px}.evo-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:14px;margin-bottom:16px}.evo-card{background:var(--panel,white);border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0}.evo-card-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.evo-card-head strong{font-size:12px}.evo-card-head small{font-size:10px;color:var(--muted)}.evo-calendar-list{padding:5px 14px}.evo-cal-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line)}.evo-cal-row:last-child{border-bottom:0}.evo-date{border:1px solid var(--line);border-radius:8px;text-align:center;padding:6px 3px;background:var(--soft)}.evo-date b{display:block;font-size:17px;color:var(--accent)}.evo-date small{font-size:9px;color:var(--muted)}.evo-cal-name{font-size:11px;font-weight:750;white-space:normal}.evo-cal-meta{font-size:10px;color:var(--muted);margin-top:4px}.evo-cal-tag{font-size:9px;border:1px solid var(--line);border-radius:20px;padding:5px 7px;color:var(--accent);white-space:nowrap}.evo-analytics{padding:15px;display:grid;gap:14px}.evo-analytic{display:grid;gap:6px}.evo-analytic-top{display:flex;justify-content:space-between;gap:8px;font-size:11px}.evo-analytic-top span{color:var(--muted)}.evo-track{height:7px;border-radius:10px;background:var(--soft);overflow:hidden}.evo-track i{height:100%;display:block;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--secondary,var(--accent)));max-width:100%}.evo-alerts{display:grid;gap:8px;padding:13px}.evo-alert{display:flex;gap:9px;align-items:flex-start;padding:10px;border-radius:9px;background:var(--soft);font-size:10px;line-height:1.5}.evo-alert b{color:var(--accent)}.evo-alert .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:4px;flex:none}
+@media(max-width:850px){.evo-hero{grid-template-columns:1fr}.evo-grid{grid-template-columns:1fr}.evo-hero-side{max-width:500px}}
+@media(max-width:520px){.evo-hero{padding:19px}.evo-cal-row{grid-template-columns:45px minmax(0,1fr)}.evo-cal-tag{grid-column:2;justify-self:start}}
+
+</style>
+<style>
+.perf-panel{margin-top:18px}.perf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;padding:16px}.perf-card{border:1px solid #e4eaf2;border-radius:13px;padding:15px;background:#fbfdff}.perf-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.perf-count{display:flex;align-items:baseline;gap:7px;margin:12px 0 8px}.perf-count strong{font-size:30px;color:#183967}.perf-count span{font-size:12px;color:#718096}.perf-bar{height:8px;background:#e8edf4;border-radius:10px;overflow:hidden}.perf-bar i{display:block;height:100%;background:#3473e8;border-radius:10px}.perf-card small{display:block;color:#718096;font-size:11px;margin-top:9px}.perf-note{padding:0 16px 16px;line-height:1.5}.deadline-warning{display:inline-block;background:#fff0f0;color:#b42323;border:1px solid #ffd1d1;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:700;white-space:nowrap}.deadline-ok{display:inline-block;background:#eaf7ef;color:#21804a;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:700;white-space:nowrap}.report-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:700px){.report-metrics{grid-template-columns:1fr}}
+</style>
+<style>.settings-form{display:grid;grid-template-columns:1fr;gap:8px;padding:18px;max-width:650px}.settings-form label{font-weight:700;font-size:12px;color:#52627a}.settings-form input{max-width:100%;font-size:14px}.settings-form button{justify-self:start;margin-top:6px}.feature-settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;padding:18px}.feature-option{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fbfcff;font-weight:600}.feature-option input{width:17px;height:17px;accent-color:var(--blue);cursor:pointer}.feature-option:has(input[type=checkbox]:checked){border-color:color-mix(in srgb,var(--blue) 42%,var(--line));background:color-mix(in srgb,var(--blue) 7%,var(--panel))}.settings-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 18px 18px}.help-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}.help-card{margin:0}.help-card p{padding:16px 18px;margin:0;line-height:1.65;font-size:12px;color:#52627a}.help-card .ph{min-height:54px}</style>
+<style>
+.agenda-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:16px;align-items:start}.calendar-panel{padding-bottom:14px}.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px;border-bottom:1px solid var(--line)}.calendar-head h3{margin:0;font-size:17px;text-align:center}.calendar-weekdays,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0 13px}.calendar-weekdays div{text-align:center;padding:12px 0 9px;color:#738198;font-weight:700;font-size:11px}.calendar-day{position:relative;min-height:85px;border:1px solid #edf1f6;background:#fff;margin:-1px 0 0 -1px;padding:8px;text-align:left;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:6px}.calendar-day:hover{background:#f5f8ff}.calendar-day.selected{background:#eaf1ff;border:2px solid var(--blue);z-index:1}.calendar-day.today .day-number{background:var(--blue);color:white;border-radius:50%;width:25px;height:25px;display:grid;place-items:center}.calendar-day.outside{background:#fafbfd;color:#b1bac8}.day-number{font-size:12px;font-weight:700}.day-count{font-size:10px;color:#526c9a}.day-dots{display:flex;gap:4px}.day-dots i,.calendar-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}.dot-active{background:#3977ee}.dot-default{background:#e6a329}.dot-done{background:#29a36a}.calendar-legend{display:flex;gap:15px;flex-wrap:wrap;padding:14px 17px 0;font-size:11px;color:#68788f}.calendar-legend span{display:flex;align-items:center;gap:6px}.agenda-detail .ph{align-items:center}.agenda-task-list{padding:12px;max-height:410px;overflow:auto}.agenda-task{padding:13px;border:1px solid #e5ebf3;border-radius:10px;margin-bottom:10px;background:#fcfdff}.agenda-task-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.agenda-task-top strong{font-size:12px;line-height:1.5}.agenda-task-meta{font-size:10px;color:#77859a;margin:8px 0}.agenda-task-bottom{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.agenda-task-bottom .progresscell{flex:1;min-width:100px}.agenda-priority{font-size:10px;padding:5px 7px;background:#eef2f7;border-radius:6px}.priority-high{background:#fff0d2;color:#986300}.ongoing{grid-column:2}.agenda-detail:first-of-type{grid-column:2}.calendar-panel{grid-row:span 2}@media(max-width:1100px){.agenda-layout{grid-template-columns:1fr}.calendar-panel,.agenda-detail:first-of-type,.ongoing{grid-column:1;grid-row:auto}}@media(max-width:600px){.calendar-head{padding:12px 8px}.calendar-head .btn{font-size:10px;padding:7px}.calendar-head h3{font-size:13px}.calendar-weekdays,.calendar-grid{padding:0 6px}.calendar-day{min-height:65px;padding:5px}.day-count{font-size:8px}.agenda-detail .ph{flex-wrap:wrap}}
+</style>
+<style id="universal-draggable-table-scrollbar-css">
+/* Custom draggable horizontal scrollbar for every table wrapper */
+.tablewrap{
+  display:block!important;position:relative;max-width:100%;width:100%;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  scrollbar-width:none!important;-ms-overflow-style:none!important;
+  overscroll-behavior-x:contain;scroll-behavior:auto;
+}
+.tablewrap::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.tablewrap>table{width:max-content!important;min-width:100%}
+.table-scrollbar{
+  display:block;height:18px;width:100%;padding:3px 2px;margin:2px 0 8px;
+  background:color-mix(in srgb,var(--accent,var(--blue)) 9%,var(--panel,#fff));
+  border-radius:12px;cursor:pointer;touch-action:pan-y;user-select:none;
+}
+.table-scrollbar[hidden]{display:none!important}
+.table-scrollbar .table-scrollbar-thumb{
+  display:block;height:12px;min-width:34px;width:30%;
+  background:var(--accent,var(--blue));border:1px solid color-mix(in srgb,var(--accent,var(--blue)) 70%,#fff);
+  border-radius:10px;cursor:grab;position:relative;
+}
+.table-scrollbar .table-scrollbar-thumb:active{cursor:grabbing}
+.table-scrollbar:focus-visible{outline:2px solid var(--accent,var(--blue));outline-offset:2px}
+</style><style id="visible-table-drag-handle">
+/* Visible drag handle: clearly indicates that the table can be dragged sideways */
+.table-scrollbar{
+  height:26px!important;padding:4px 3px!important;margin:3px 0 12px!important;
+  display:flex!important;align-items:center!important;
+  background:color-mix(in srgb,var(--accent,var(--blue)) 13%,var(--panel,#fff))!important;
+  border:1px solid color-mix(in srgb,var(--accent,var(--blue)) 32%,transparent)!important;
+  border-radius:14px!important;
+}
+.table-scrollbar[hidden]{display:none!important}
+.table-scrollbar .table-scrollbar-thumb{
+  height:18px!important;min-width:48px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  background:var(--accent,var(--blue))!important;
+  border:1px solid color-mix(in srgb,var(--accent,var(--blue)) 72%,#fff)!important;
+  border-radius:12px!important;box-shadow:0 1px 3px #0002;
+  cursor:grab!important;
+}
+.table-scrollbar .table-scrollbar-thumb::after{
+  content:"GESER";font:700 9px/1 Arial,sans-serif;letter-spacing:1px;
+  color:#fff;margin-left:5px;white-space:nowrap;
+}
+.table-scrollbar-grip{
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#fff;font-size:15px;line-height:1;letter-spacing:-3px;
+  width:12px;height:15px;overflow:hidden;opacity:.95;
+}
+.table-scrollbar .table-scrollbar-thumb:active{cursor:grabbing!important}
+.tablewrap{scrollbar-width:none!important}
+</style><style id="table-header-column-resize-css">
+/* Column resize handles at the top table header, matching spreadsheet-style separators */
+.table-scrollbar{display:none!important}
+.tablewrap{overflow-x:auto!important;overflow-y:hidden!important}
+.tablewrap table{width:max-content;min-width:100%;table-layout:auto}
+.tablewrap th{position:relative}
+.column-resize-handle{
+ position:absolute;top:0;right:-5px;width:12px;height:100%;z-index:5;
+ display:flex;align-items:center;justify-content:center;cursor:col-resize;
+ touch-action:none;user-select:none;color:var(--accent,var(--primary,#668b80));
+}
+.column-resize-handle:before{content:"";height:68%;width:3px;border-left:1px solid currentColor;border-right:1px solid currentColor;opacity:.8}
+.column-resize-handle:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:10px;font-weight:800;background:var(--panel,#fff);padding:1px 2px;border-radius:4px;opacity:0}
+.tablewrap th:hover .column-resize-handle:after,.column-resize-handle:focus-visible:after{opacity:1}
+.column-resize-handle:hover:before{opacity:0}
+.column-resize-handle:focus-visible{outline:2px solid var(--accent,var(--primary,#668b80));outline-offset:-2px}
+body.column-resizing,body.column-resizing *{cursor:col-resize!important;user-select:none!important}
+</style>
+<style id="final-table-resize-refinement">
+/* Tabel utama mengikuti lebar panel; tabel rincian bertingkat tetap dapat digeser. */
+.tablewrap{width:100%;max-width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden!important}
+.tablewrap>table:not(.nested-schedule){width:100%!important;min-width:100%!important;max-width:100%;table-layout:fixed}
+.tablewrap>table:not(.nested-schedule) th,.tablewrap>table:not(.nested-schedule) td{min-width:0;max-width:none;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.schedule-table>table{width:100%!important;min-width:100%!important;max-width:100%;table-layout:fixed}
+.schedule-table>table th,.schedule-table>table td{min-width:0}
+/* Handle tetap memiliki area tarik di kepala kolom, tanpa tanda garis ganda/ikon. */
+.column-resize-handle{width:14px;right:-7px;background:transparent;color:transparent;opacity:1}
+.column-resize-handle:before,.column-resize-handle:after{content:none!important;display:none!important}
+.column-resize-handle:hover{background:color-mix(in srgb,var(--accent,var(--blue)) 12%,transparent)}
+.column-resize-handle:focus-visible{outline:2px solid var(--accent,var(--blue));outline-offset:-2px;background:color-mix(in srgb,var(--accent,var(--blue)) 10%,transparent)}
+/* Hilangkan scrollbar dekoratif lama; scroll tabel tetap tersedia bila konten bertingkat lebih lebar. */
+.table-scrollbar{display:none!important}
+@media(max-width:650px){.tablewrap>table:not(.nested-schedule){table-layout:fixed}}
+</style>
+
+<style id="persistent-column-width-and-readable-cells">
+/* Ukuran kolom disimpan per struktur tabel, sehingga konsisten lintas halaman. */
+.tablewrap{min-width:0;max-width:100%;width:100%;}
+.tablewrap table{border-collapse:collapse;}
+.tablewrap>table:not(.nested-schedule){width:max-content!important;min-width:100%!important;max-width:none!important;table-layout:fixed!important;}
+.schedule-table>table{width:max-content!important;min-width:100%!important;max-width:none!important;table-layout:fixed!important;}
+.tablewrap th,.tablewrap td{word-break:normal!important;overflow-wrap:break-word!important;hyphens:none;vertical-align:middle;}
+.tablewrap .schedule-table th,.schedule-table th{white-space:normal;}
+/* Tabel rincian pengujian tetap memiliki ruang agar judul kolom tidak terpotong. */
+.nested-schedule{min-width:1050px!important;width:max-content!important;table-layout:fixed!important;}
+.nested-schedule th:nth-child(1),.nested-schedule td:nth-child(1){min-width:62px;width:62px;white-space:nowrap;}
+.nested-schedule th:nth-child(2),.nested-schedule td:nth-child(2){min-width:112px;}
+.nested-schedule th:nth-child(3),.nested-schedule td:nth-child(3){min-width:190px;}
+.nested-schedule th:nth-child(4),.nested-schedule td:nth-child(4){min-width:105px;}
+.nested-schedule th:nth-child(5),.nested-schedule td:nth-child(5){min-width:125px;}
+.nested-schedule th:nth-child(6),.nested-schedule td:nth-child(6){min-width:155px;}
+.nested-schedule th:nth-child(7),.nested-schedule td:nth-child(7){min-width:125px;}
+.nested-schedule th,.nested-schedule td{white-space:normal;overflow-wrap:break-word!important;}
+/* Angka jumlah titik dan teks satuan tetap dalam satu baris. */
+.schedule-table>table th:last-child,.schedule-table>table td:last-child{white-space:nowrap!important;min-width:105px;}
+.column-resize-handle{position:absolute;top:0;right:-6px;width:14px;height:100%;z-index:20;display:block;cursor:col-resize;touch-action:none;user-select:none;background:transparent;}
+.column-resize-handle:before,.column-resize-handle:after{display:none!important;content:none!important;}
+.column-resize-handle:hover{background:rgba(110,145,125,.16);}
+body.column-resizing,body.column-resizing *{cursor:col-resize!important;user-select:none!important;}
+</style>
+<style>
+.schedule-column-picker{position:relative;display:inline-block;z-index:20}
+.schedule-column-picker>summary{list-style:none;cursor:pointer}
+.schedule-column-picker>summary::-webkit-details-marker{display:none}
+.schedule-column-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:210px;padding:14px;background:var(--panel,#fff);border:1px solid var(--border,#ddd);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);display:grid;gap:9px}
+.schedule-column-menu label{display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
+.schedule-column-menu small{color:var(--muted,#777);font-size:11px}
+.product-info-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+</style>
+<style id="stabitrack-cloud-gate-styles">
+body.cloud-locked .app{display:none!important}
+.cloud-gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 15% 15%,#12314b 0,transparent 34%),radial-gradient(circle at 85% 85%,#28184b 0,transparent 36%),#050a14;color:#e8f1ff;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.cloud-gate-card{width:min(470px,100%);padding:32px;border:1px solid #28415f;border-radius:22px;background:linear-gradient(145deg,#101c30f2,#080f1df5);box-shadow:0 24px 80px #0009,inset 0 1px #ffffff12}
+.cloud-brand-mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#0d2638;border:1px solid #27d9ff55;color:#e8f7ff;font-weight:900;font-size:19px;box-shadow:0 0 25px #27d9ff20}
+.cloud-brand-mark span{color:#27d9ff}
+.cloud-eyebrow{margin-top:22px;color:#27d9ff;font-size:10px;letter-spacing:2.3px;font-weight:800}
+.cloud-gate-card h1{margin:8px 0 4px;font-size:25px;letter-spacing:-.7px}
+.cloud-gate-card h1 em{font-style:normal;color:#27d9ff}
+.cloud-subtitle{margin:0 0 22px;color:#91a4c2;font-size:12px}
+.cloud-panel{border:1px solid #263b59;border-radius:14px;padding:18px;background:#0b1526}
+.cloud-panel h2{margin:0 0 7px;font-size:16px}
+.cloud-panel p{margin:0 0 16px;color:#9db0ca;font-size:11px;line-height:1.6}
+.cloud-panel label{display:block;margin:13px 0 6px;color:#c9d8ec;font-size:11px;font-weight:700}
+.cloud-panel input,.cloud-panel textarea{width:100%;border:1px solid #314966;border-radius:9px;background:#07101e;color:#eaf4ff;padding:11px;font:12px Inter,"Segoe UI",Arial,sans-serif;outline:none}
+.cloud-panel input:focus,.cloud-panel textarea:focus{border-color:#27d9ff;box-shadow:0 0 0 3px #27d9ff18}
+.cloud-primary{width:100%;margin-top:17px;padding:12px;border:0;border-radius:9px;background:linear-gradient(90deg,#087e9a,#27d9ff);color:#04111b;font-weight:800;cursor:pointer}
+.cloud-primary:disabled{opacity:.55;cursor:wait}
+.cloud-help{display:block;margin-top:12px;color:#8196b4;font-size:10px;line-height:1.5}
+.cloud-link{margin-top:13px;border:0;background:none;color:#70dff5;font-size:11px;cursor:pointer}
+.cloud-message{min-height:20px;margin-top:13px;color:#ffce76;font-size:11px;line-height:1.5}
+.cloud-message.error{color:#ff9bb5}.cloud-message.success{color:#65e6c2}
+.cloud-gate-foot{margin-top:23px;padding-top:14px;border-top:1px solid #263b59;color:#7187a7;font-size:10px;text-align:center}
+.cloud-userbar{display:flex;align-items:center;gap:12px}
+.cloud-userbar small{color:var(--muted);font-size:11px}
+@media(max-width:600px){.cloud-gate-card{padding:23px}.cloud-gate-card h1{font-size:22px}.cloud-userbar small{max-width:150px;text-align:right}}
+</style>
+
+</head><body class="cloud-locked">
+<div id="cloudGate" class="cloud-gate">
+  <section class="cloud-gate-card">
+    <div class="cloud-brand-mark">ST<span>•</span></div>
+    <div class="cloud-eyebrow">STABILITY CONTROL CENTER</div>
+    <h1>StabiTrack <em>Pro Evolution</em></h1>
+    <p class="cloud-subtitle">Secure workspace · Shared cloud database</p>
+    <div id="cloudConfigPanel" class="cloud-panel" hidden>
+      <h2>Hubungkan proyek Supabase</h2>
+      <p>Masukkan Project URL dan anon/public key dari pengaturan API proyek Supabase. Jangan masukkan service_role key.</p>
+      <label>Supabase Project URL</label>
+      <input id="supabaseUrlInput" type="url" placeholder="https://xxxxxxxx.supabase.co" autocomplete="url">
+      <label>Supabase anon / publishable key</label>
+      <textarea id="supabaseAnonInput" rows="3" placeholder="sb_publishable_... atau anon public key"></textarea>
+      <button type="button" class="cloud-primary" id="saveSupabaseConfig">Simpan koneksi</button>
+      <small class="cloud-help">Kredensial publik ini hanya mengidentifikasi proyek. Keamanan tetap wajib ditegakkan oleh RLS di database.</small>
+    </div>
+    <div id="cloudLoginPanel" class="cloud-panel" hidden>
+      <h2>Masuk ke workspace</h2>
+      <p id="cloudProjectStatus">Database pusat siap dihubungkan.</p>
+      <form id="cloudLoginForm">
+        <label>Email akun</label>
+        <input id="cloudEmail" type="email" required autocomplete="username" placeholder="nama@perusahaan.com">
+        <label>Password</label>
+        <input id="cloudPassword" type="password" required autocomplete="current-password" placeholder="Masukkan password">
+        <button type="submit" class="cloud-primary" id="cloudLoginSubmit">Masuk</button>
+      </form>
+      <button type="button" class="cloud-link" id="changeCloudConfig">Ubah konfigurasi koneksi</button>
+    </div>
+    <div id="cloudGateMessage" class="cloud-message" role="status">Menyiapkan koneksi aman…</div>
+    <div class="cloud-gate-foot">Akses online · Data tersimpan terpusat · Admin & Anggota Tim</div>
+  </section>
+</div>
+<div class="app"><aside class="side"><div class="logo" id="brandName">StabiTrack</div><div class="tagline" id="brandSlogan">STABILITY WORKFLOW & MONITORING</div><nav class="nav" id="nav"><button data-page="dashboard" class="active"><span>▦</span>Dashboard</button><button data-page="schedule"><span>▣</span>Jadwal Pengujian</button><button data-page="results"><span>◉</span>Hasil Pengujian</button><button data-page="agenda"><span>◷</span>Agenda Analisa</button><button data-page="team"><span>♙</span>Anggota Tim</button><button data-page="progress"><span>▥</span>Progress Analisa</button><button data-page="workflow"><span>⇢</span>Alur Stabilitas</button><button data-page="reports"><span>▤</span>Laporan Analisa</button><button data-page="submitTargets"><span>◷</span>Target Submit</button><button data-page="settings"><span>⚙</span>Pengaturan</button><button data-page="help"><span>ⓘ</span>Bantuan</button></nav><div class="sidefoot">Database pusat Supabase.<br>Akses bersama melalui internet.</div></aside><main class="main"><header class="top"><h1 id="pageTitle">Dashboard</h1><div class="cloud-userbar"><small id="cloudUserLabel">Stability Control Center</small><button type="button" class="btn" id="cloudLogoutBtn" hidden>Keluar</button></div></header><section class="wrap" id="content"></section></main></div>
+<div class="modalbg" id="modalbg"><div class="modal"><h2 id="modalTitle">Form data</h2><form id="form"><div class="formgrid" id="formgrid"></div><div class="modalactions"><button type="button" class="btn" onclick="closeModal()">Batal</button><button type="submit" class="btn primary">Simpan & Update</button></div></form></div></div>
+<div id="productContextMenu" class="product-context-menu" role="menu" hidden><button type="button" onclick="editContextProduct()">✎ Edit Produk</button><button type="button" class="context-delete" onclick="deleteContextProduct()">⌫ Hapus Produk</button></div>
+<script>
+const seed={schedule:[],results:[{id:1,product:'Tablet Vitamin C 500 mg',batch:'VC-26001',point:'0 bulan',parameter:'Kadar (%)',value:'99.2',spec:'95.0–105.0',analyst:'Rina',status:'Memenuhi'},{id:2,product:'Sirup Antasida',batch:'SA-26003',point:'3 bulan',parameter:'pH',value:'6.8',spec:'6.0–7.5',analyst:'Dimas',status:'Dalam Review'}],agenda:[{id:1,title:'Evaluasi tren kadar Vitamin C',batch:'VC-26001',due:'2026-12-11',analyst:'Rina',priority:'Tinggi',status:'Berjalan',progress:60},{id:2,title:'Review hasil pH sirup',batch:'SA-26003',due:'2026-12-13',analyst:'Dimas',priority:'Normal',status:'Belum Mulai',progress:0}],team:[{id:1,name:'Rina',role:'Analis Kimia',active:'Analisa hasil pengujian titik waktu stabilitas',specialTask:'',email:''},{id:2,name:'Dimas',role:'Analis Fisika',active:'Melakukan pengujian parameter fisika dan evaluasi data',specialTask:'',email:''},{id:3,name:'Ayu',role:'Reviewer',active:'Review dan verifikasi hasil analisa',specialTask:'',email:''}],workflow:[{id:1,batch:'VC-26001',product:'Tablet Vitamin C 500 mg',stage:'Penyimpanan',start:'2026-11-10',target:'2027-05-10',owner:'Rina',status:'Berjalan',progress:35},{id:2,batch:'SA-26003',product:'Sirup Antasida',stage:'Pengujian titik waktu',start:'2026-09-12',target:'2027-03-12',owner:'Dimas',status:'Berjalan',progress:65}],reports:[{id:1,title:'Ringkasan Stabilitas VC-26001',batch:'VC-26001',product:'Tablet Vitamin C 500 mg',period:'0 bulan',date:'2026-12-07',author:'Rina',status:'Draft',conclusion:'Data awal memenuhi spesifikasi.'}],submitTargets:[]};
+let db=JSON.parse(localStorage.getItem('stabiTrackPro')||'null')||seed; if(!Array.isArray(db.submitTargets))db.submitTargets=[]; let page='dashboard',editId=null,editKey=null,schedulePage=1,schedulePageSize=5,agendaMonth=new Date().getMonth(),agendaYear=new Date().getFullYear(),selectedAgendaDate=new Date().toISOString().slice(0,10),agendaPrefillDate='';
+
+const featureNames={dashboard:'Dashboard',schedule:'Jadwal Pengujian',results:'Hasil Pengujian',agenda:'Agenda Analisa',team:'Anggota Tim',progress:'Progress Analisa',workflow:'Alur Stabilitas',reports:'Laporan Analisa',submitTargets:'Target Submit'};
+const dashboardParts={metrics:'Kartu Ringkasan',workflow:'Alur Kerja Stabilitas',submitTargets:'Target Submit',schedule:'Jadwal Pengujian',agenda:'Progress Agenda Analisa',results:'Hasil Pengujian',team:'Anggota Tim',progress:'Progress Analisa',reports:'Laporan Analisa'};
+const defaultDashboardOrder=['metrics','workflow','submitTargets','schedule','agenda','results','team','progress','reports'];
+const defaultDashboardVisible={metrics:true,workflow:true,submitTargets:true,schedule:true,agenda:true,results:false,team:false,progress:false,reports:false};
+let appSettings=JSON.parse(localStorage.getItem('stabiTrackSettings')||'null')||{appName:'StabiTrack',slogan:'STABILITY WORKFLOW & MONITORING',features:Object.fromEntries(Object.keys(featureNames).map(k=>[k,true])),dashboard:{visible:{...defaultDashboardVisible},order:[...defaultDashboardOrder]}};
+if(!appSettings.features)appSettings.features=Object.fromEntries(Object.keys(featureNames).map(k=>[k,true]));
+if(!appSettings.dashboard)appSettings.dashboard={visible:{...defaultDashboardVisible},order:[...defaultDashboardOrder]};
+if(!appSettings.dashboard.visible)appSettings.dashboard.visible={...defaultDashboardVisible};
+if(!Array.isArray(appSettings.dashboard.order))appSettings.dashboard.order=[...defaultDashboardOrder];
+appSettings.dashboard.visible={...defaultDashboardVisible,...appSettings.dashboard.visible};
+appSettings.dashboard.order=[...appSettings.dashboard.order.filter(k=>Object.prototype.hasOwnProperty.call(dashboardParts,k)),...defaultDashboardOrder.filter(k=>!appSettings.dashboard.order.includes(k))];
+function saveSettings(){localStorage.setItem('stabiTrackSettings',JSON.stringify(appSettings));if(window.stabiCloud)window.stabiCloud.queueSettings(appSettings);applyBrand();applyFeatureVisibility()}
+function applyBrand(){document.getElementById('brandName').textContent=appSettings.appName||'StabiTrack';document.getElementById('brandSlogan').textContent=appSettings.slogan||'';document.title=(appSettings.appName||'StabiTrack')+' | Monitoring Stabilitas'}
+function applyFeatureVisibility(){document.querySelectorAll('.nav button[data-page]').forEach(b=>{let k=b.dataset.page;b.style.display=(k in featureNames&&appSettings.features[k]===false)?'none':''})}
+function saveBrandFromForm(){appSettings.appName=document.getElementById('settingName').value.trim()||'StabiTrack';appSettings.slogan=document.getElementById('settingSlogan').value.trim();saveSettings();render();}
+function saveFeaturesFromForm(){document.querySelectorAll('[data-feature-toggle]').forEach(el=>appSettings.features[el.dataset.featureToggle]=el.checked);saveSettings();render();}
+function saveDashboardSettings(){
+ const rows=[...document.querySelectorAll('[data-dashboard-part]')].map((el,i)=>({k:el.dataset.dashboardPart,visible:!!el.querySelector('[data-dashboard-visible]')?.checked,pos:Number(el.querySelector('[data-dashboard-order]')?.value)||i+1,base:i}));
+ rows.sort((a,b)=>a.pos-b.pos||a.base-b.base);
+ appSettings.dashboard={visible:Object.fromEntries(rows.map(x=>[x.k,x.visible])),order:rows.map(x=>x.k)};
+ saveSettings();render();showThemeNotice('Pengaturan Dashboard berhasil disimpan.');
+}
+function resetDashboardSettings(){appSettings.dashboard={visible:{...defaultDashboardVisible},order:[...defaultDashboardOrder]};saveSettings();render();showThemeNotice('Tampilan Dashboard dikembalikan ke pengaturan awal.');}
+function settingsView(){return `<div class="heading"><div><h2>Pengaturan Aplikasi</h2><p>Atur identitas aplikasi dan aktif/nonaktifkan menu tanpa menghapus data.</p></div></div><div class="panel"><div class="ph"><h3>Identitas Aplikasi</h3></div><div class="settings-form"><label>Nama aplikasi</label><input id="settingName" value="${esc(appSettings.appName)}" maxlength="60"><label>Slogan</label><input id="settingSlogan" value="${esc(appSettings.slogan)}" maxlength="120"><button class="btn primary" onclick="saveBrandFromForm()">Simpan Nama & Slogan</button><p class="hint">Nama dan slogan akan tampil di sisi kiri aplikasi dan judul tab browser.</p></div></div><div class="panel"><div class="ph"><h3>Pengaturan Fitur / Menu</h3><small>Menu yang dinonaktifkan disembunyikan; data tetap tersimpan.</small></div><div class="feature-settings">${Object.entries(featureNames).map(([k,n])=>`<label class="feature-option"><input type="checkbox" data-feature-toggle="${k}" ${appSettings.features[k]!==false?'checked':''}><span>${n}</span></label>`).join('')}</div><div class="settings-actions"><button class="btn primary" onclick="saveFeaturesFromForm()">Simpan Pengaturan Fitur</button><button class="btn" onclick="appSettings.features=Object.fromEntries(Object.keys(featureNames).map(k=>[k,true]));saveSettings();render()">Aktifkan Semua</button></div></div><div class="panel"><div class="ph"><h3>Pengaturan Tampilan Dashboard</h3><small>Pilih semua fitur yang ingin ditampilkan di Dashboard, lalu tentukan urutannya.</small></div><div class="feature-settings">${Object.entries(dashboardParts).map(([k,n],idx)=>{let d=appSettings.dashboard||{},v=d.visible||{},o=d.order||defaultDashboardOrder,pos=o.indexOf(k);return `<div class="feature-option" data-dashboard-part="${k}"><input type="checkbox" data-dashboard-visible ${v[k]!==false?'checked':''}><span style="flex:1">${n}</span><label style="font-size:10px">Posisi</label><select data-dashboard-order aria-label="Posisi ${n}" style="width:70px">${defaultDashboardOrder.map((_,i)=>i+1).map(i=>`<option value="${i}" ${(pos<0?idx:pos)+1===i?'selected':''}>${i}</option>`).join('')}</select></div>`}).join('')}</div><div class="settings-actions"><button class="btn primary" type="button" onclick="saveDashboardSettings()">Simpan Tampilan Dashboard</button><button class="btn" type="button" onclick="resetDashboardSettings()">Atur Ulang</button></div><p class="hint" style="padding:0 18px 16px">Semua fitur aplikasi selain Dashboard tersedia untuk dipilih. Fitur yang tidak dicentang tetap tersimpan dan hanya disembunyikan dari Dashboard.</p></div><div class="panel"><div class="ph"><h3>Data & Penyimpanan</h3></div><div class="settings-actions"><button class="btn" onclick="backup()">Backup Data (JSON)</button><button class="btn" onclick="csv('schedule')">Ekspor Jadwal CSV</button><span class="hint">Data disimpan lokal di browser/perangkat ini. Lakukan backup berkala.</span></div></div>
+<div class="panel"><div class="ph"><h3>Kombinasi Warna Aplikasi</h3><small>Pilih palet multiwarna seperti referensi desain. Setiap tema memadukan warna utama, pendamping, aksen, dan latar.</small></div>
+<div class="theme-settings">
+<label for="themePicker">Pilih kombinasi warna</label>
+<select id="themePicker" onchange="setAppTheme(this.value)">
+<option value="blueprint">1. Blue Classic — navy, biru, lavender</option>
+<option value="sagewater">2. Sage & Teal — teal, sage, mint</option>
+<option value="monochrome">3. Modern Mono — charcoal, abu, silver</option>
+<option value="berry">4. Berry Coral — plum, pink, coral, cream</option>
+<option value="tropical">5. Tropical — teal, turquoise, kuning</option>
+<option value="sunset">6. Warm Sunset — cokelat, orange, cream</option>
+<option value="coastal">7. Coastal Pop — navy, royal blue, coral</option>
+<option value="navyelectric">8. Navy Electric — navy, white, electric blue</option>
+<option value="charcoallime">9. Charcoal Lime — charcoal, lime, soft gray</option>
+<option value="emeraldmint">10. Emerald Mint — emerald, mint, cream</option>
+<option value="burgundyblush">11. Burgundy Blush — burgundy, blush, ivory</option>
+<option value="tealcoral">12. Teal Coral — teal, coral, sand</option>
+<option value="plumlavender">13. Plum Lavender — plum, lavender, off-white</option>
+<option value="terracotta">14. Terracotta Mustard — terracotta, mustard, cream</option>
+<option value="electricgreen">15. Dark Futuristic — Electric Green</option>
+<option value="electricblue">16. Dark Futuristic — Electric Blue</option>
+<option value="electricviolet">17. Dark Futuristic — Electric Violet</option>
+<option value="electricyellow">18. Dark Futuristic — Electric Yellow</option>
+</select>
+<div class="theme-palette-grid">
+<button type="button" class="theme-palette" onclick="setAppTheme('blueprint')" aria-label="Blue Classic"><span class="palette-colors"><i style="background:#243b70"></i><i style="background:#6e8ed8"></i><i style="background:#d9def2"></i><i style="background:#f7f8fc"></i></span><b>Blue Classic</b><small>Navy · Blue · Lavender</small></button>
+<button type="button" class="theme-palette" onclick="setAppTheme('sagewater')" aria-label="Sage and Teal"><span class="palette-colors"><i style="background:#174c49"></i><i style="background:#78a99f"></i><i style="background:#dcebe0"></i><i style="background:#f7f6e9"></i></span><b>Sage & Teal</b><small>Deep Teal · Sage · Mint</small></button>
+<button type="button" class="theme-palette" onclick="setAppTheme('monochrome')" aria-label="Modern Mono"><span class="palette-colors"><i style="background:#25282c"></i><i style="background:#85898d"></i><i style="background:#d8dadd"></i><i style="background:#f6f6f5"></i></span><b>Modern Mono</b><small>Charcoal · Gray · Silver</small></button>
+<button type="button" class="theme-palette" onclick="setAppTheme('berry')" aria-label="Berry Coral"><span class="palette-colors"><i style="background:#653052"></i><i style="background:#d47eae"></i><i style="background:#f2a99f"></i><i style="background:#fbf0e8"></i></span><b>Berry Coral</b><small>Plum · Pink · Coral</small></button>
+<button type="button" class="theme-palette" onclick="setAppTheme('tropical')" aria-label="Tropical"><span class="palette-colors"><i style="background:#086274"></i><i style="background:#55aeb1"></i><i style="background:#f1c96f"></i><i style="background:#f7f4e9"></i></span><b>Tropical</b><small>Teal · Aqua · Yellow</small></button>
+<button type="button" class="theme-palette" onclick="setAppTheme('sunset')" aria-label="Warm Sunset"><span class="palette-colors"><i style="background:#78452f"></i><i style="background:#e2763e"></i><i style="background:#f1bd85"></i><i style="background:#fbf2e7"></i></span><b>Warm Sunset</b><small>Brown · Orange · Cream</small></button>
+<button type="button" class="theme-palette" onclick="setAppTheme('coastal')" aria-label="Coastal Pop"><span class="palette-colors"><i style="background:#17436c"></i><i style="background:#4f7fe0"></i><i style="background:#f18b78"></i><i style="background:#f9e8e7"></i></span><b>Coastal Pop</b><small>Navy · Royal Blue · Coral</small></button>
+<button type="button" class="theme-palette" onclick="setAppTheme('navyelectric')" aria-label="Navy Electric"><span class="palette-colors"><i style="background:#101f3d"></i><i style="background:#ffffff"></i><i style="background:#2563eb"></i><i style="background:#eaf0fb"></i></span><b>Navy Electric</b><small>Navy · White · Electric Blue</small></button>
+<button type="button" class="theme-palette" onclick="setAppTheme('charcoallime')" aria-label="Charcoal Lime"><span class="palette-colors"><i style="background:#292d32"></i><i style="background:#b7e34b"></i><i style="background:#d9dde0"></i><i style="background:#f5f6f4"></i></span><b>Charcoal Lime</b><small>Charcoal · Lime · Soft Gray</small></button>
+<button type="button" class="theme-palette" onclick="setAppTheme('emeraldmint')" aria-label="Emerald Mint"><span class="palette-colors"><i style="background:#086b50"></i><i style="background:#8fd8b8"></i><i style="background:#f4efdc"></i><i style="background:#fbfaf4"></i></span><b>Emerald Mint</b><small>Emerald · Mint · Cream</small></button>
+<button type="button" class="theme-palette" onclick="setAppTheme('burgundyblush')" aria-label="Burgundy Blush"><span class="palette-colors"><i style="background:#70283b"></i><i style="background:#e9aeb8"></i><i style="background:#f5eee4"></i><i style="background:#fffaf3"></i></span><b>Burgundy Blush</b><small>Burgundy · Blush · Ivory</small></button>
+<button type="button" class="theme-palette" onclick="setAppTheme('tealcoral')" aria-label="Teal Coral"><span class="palette-colors"><i style="background:#126b70"></i><i style="background:#f08072"></i><i style="background:#ddc7a1"></i><i style="background:#f8f3e9"></i></span><b>Teal Coral</b><small>Teal · Coral · Sand</small></button>
+<button type="button" class="theme-palette" onclick="setAppTheme('plumlavender')" aria-label="Plum Lavender"><span class="palette-colors"><i style="background:#56345f"></i><i style="background:#b9a4d8"></i><i style="background:#f4f0f7"></i><i style="background:#fcfbfd"></i></span><b>Plum Lavender</b><small>Plum · Lavender · Off-White</small></button>
+<button type="button" class="theme-palette" onclick="setAppTheme('terracotta')" aria-label="Terracotta Mustard"><span class="palette-colors"><i style="background:#a64f37"></i><i style="background:#d6a62e"></i><i style="background:#f1e4c8"></i><i style="background:#fbf7ed"></i></span><b>Terracotta Mustard</b><small>Terracotta · Mustard · Cream</small></button>
+<button type="button" class="theme-palette theme-dark" onclick="setAppTheme('electricgreen')" aria-label="Dark Futuristic Electric Green"><span class="palette-colors"><i style="background:#000000"></i><i style="background:#061a02"></i><i style="background:#1b8f0b"></i><i style="background:#39ff14"></i></span><b>Dark · Electric Green</b><small>Black · Neon Green</small></button>
+<button type="button" class="theme-palette theme-dark" onclick="setAppTheme('electricblue')" aria-label="Dark Futuristic Electric Blue"><span class="palette-colors"><i style="background:#000000"></i><i style="background:#00151b"></i><i style="background:#007f99"></i><i style="background:#00e5ff"></i></span><b>Dark · Electric Blue</b><small>Black · Neon Cyan</small></button>
+<button type="button" class="theme-palette theme-dark" onclick="setAppTheme('electricviolet')" aria-label="Dark Futuristic Electric Violet"><span class="palette-colors"><i style="background:#000000"></i><i style="background:#170824"></i><i style="background:#7136a0"></i><i style="background:#c77dff"></i></span><b>Dark · Electric Violet</b><small>Black · Neon Violet</small></button>
+<button type="button" class="theme-palette theme-dark" onclick="setAppTheme('electricyellow')" aria-label="Dark Futuristic Electric Yellow"><span class="palette-colors"><i style="background:#000000"></i><i style="background:#1a1900"></i><i style="background:#9c9300"></i><i style="background:#fff200"></i></span><b>Dark · Electric Yellow</b><small>Black · Neon Yellow</small></button>
+<button type="button" class="theme-palette theme-dark theme-futuristic" onclick="setAppTheme('darkfuturistic')" aria-label="Dark Futuristic Neon Fusion"><span class="palette-colors"><i style="background:#070b16"></i><i style="background:#27d9ff"></i><i style="background:#a78bfa"></i><i style="background:#ffd166"></i></span><b>Dark Futuristic</b><small>Midnight · Cyan · Violet · Gold</small></button>
+</div><p class="hint">Klik salah satu kartu palet atau gunakan daftar pilihan. Warna tersimpan otomatis pada browser ini.</p></div></div></div>`}
+function helpView(){let guides=[['Dashboard','Lihat ringkasan yang dapat dipilih dan diurutkan melalui Pengaturan Dashboard. Tombol Backup Data membuat salinan data JSON.'],['Jadwal Pengujian','Klik Tambah Jadwal. Isi nama produk, batch, protokol, kondisi penyimpanan, titik waktu, tanggal, parameter, lokasi sampel, PIC, status, dan progress. Gunakan pencarian/filter untuk menemukan jadwal.'],['Hasil Pengujian','Tambah data untuk setiap batch dan titik waktu. Masukkan parameter, hasil aktual, spesifikasi, nama analis, lalu pilih status hasil (Memenuhi/Tidak Memenuhi/Dalam Review).'],['Agenda Analisa','Catat tugas analisa, batch, tanggal target, penanggung jawab, prioritas, status, dan progress. Perbarui progress saat pekerjaan berjalan.'],['Anggota Tim','Masukkan nama, peran, tugas aktif, tugas khusus, dan kontak. Ringkasan performa menghitung laporan berstatus Final pada bulan ini dibanding jadwal pengujian yang dialokasikan.'],['Progress Analisa','Gunakan untuk memantau progress agenda dan rangkuman per batch. Progress diisi angka 0–100%.'],['Alur Stabilitas','Tambahkan batch dan pilih tahapan, tanggal mulai/target, PIC, status, serta progress. Alur menampilkan 6 tahapan dari persiapan protokol hingga laporan final.'],['Laporan Analisa','Buat laporan dengan judul, batch, produk, periode, tanggal laporan, target, penyusun, status, dan kesimpulan.'],['Target Submit','Kelola tenggat pengiriman dokumen, PIC, status, dan catatan. Target aktif juga dapat ditampilkan di Dashboard.'],['Pengaturan','Ubah identitas aplikasi, pilih menu, atur bagian Dashboard yang ditampilkan beserta urutannya, dan pilih tema warna.']];return `<div class="heading"><div><h2>Pusat Bantuan</h2><p>Panduan singkat untuk mengisi dan menggunakan setiap fitur StabiTrack.</p></div></div><div class="help-grid">${guides.map(([title,body],i)=>`<div class="panel help-card"><div class="ph"><h3>${i+1}. ${title}</h3></div><p>${body}</p></div>`).join('')}<div class="panel help-card"><div class="ph"><h3>Backup & Pemulihan</h3></div><p>Tekan Backup Data pada Dashboard atau Pengaturan untuk mengunduh JSON. Simpan file di lokasi aman secara berkala. Jangan hapus data browser sebelum membuat backup.</p></div></div>`}
+
+// Migrasi data lama: nilai tugas aktif berbentuk angka tidak lagi sesuai field deskripsi.
+if(db.team)db.team.forEach(member=>{if(typeof member.active==='number')member.active='';});
+function teamSelectOptions(selected=''){const names=[...new Set((db.team||[]).map(m=>String(m.name||'').trim()).filter(Boolean))];const current=String(selected||'').trim();if(current&&!names.includes(current))names.unshift(current);return `<option value="">Pilih anggota tim</option>${names.map(n=>`<option value="${esc(n)}" ${n===current?'selected':''}>${esc(n)}</option>`).join('')}`;}
+const defs={schedule:{title:'Jadwal Pengujian',fields:[['product','Nama Produk','text'],['category','Kategori Obat','select',['Obat','OTSK','Suplemen']],['dosageForm','Jenis Sediaan','select',['Kaplet','KSS','Tablet','TSS','Kapsul','Sirup','Suspensi','Drops','DS']],['batch','Nomor Batch','text'],['protocol','Nomor Protokol','text'],['condition','Kondisi Penyimpanan','text'],['point','Titik Waktu','text'],['date','Tanggal Jadwal / Pengujian','date'],['completedAt','Tanggal Produk Selesai Dikerjakan','date'],['chamberDate','Tanggal Masuk Chamber','date'],['pullDate','Tanggal Intake / Pull','date'],['chamber','Lokasi Sampel / Chamber','text'],['parameter','Parameter Uji','text'],['analyst','PIC Analis','teamselect'],['notes','Keterangan','textarea'],['status','Status Jadwal','select',['Terjadwal','Menunggu Sampel','Pengujian','Review','Selesai','Terlambat']],['progress','Progress (%)','number']]},results:{title:'Hasil Pengujian',fields:[['product','Produk','text'],['batch','Batch','text'],['point','Titik Waktu','text'],['parameter','Parameter','text'],['value','Hasil Aktual','text'],['spec','Spesifikasi','text'],['analyst','Analis','teamselect'],['status','Status Hasil','select',['Memenuhi','Tidak Memenuhi','Dalam Review']]]},agenda:{title:'Agenda Analisa',fields:[['title','Agenda / Tugas','text'],['batch','Nomor Batch','text'],['stage','Tahapan Alur Stabilitas','select',['','Persiapan Protokol','Penyimpanan','Penarikan Sampel','Pengujian Sampel','Evaluasi','Laporan']],['due','Tanggal Target','date'],['analyst','Penanggung Jawab','teamselect'],['priority','Prioritas','select',['Tinggi','Normal','Rendah']],['status','Status','select',['Belum Mulai','Berjalan','Menunggu Review','Selesai','Ditunda']],['progress','Progress (%)','number']]},team:{title:'Anggota Tim',fields:[['name','Nama','text'],['role','Peran','text'],['active','Tugas Aktif','textarea'],['specialTask','Tugas Khusus','textarea'],['email','Kontak','text']]},workflow:{title:'Alur Stabilitas',fields:[['batch','Nomor Batch','text'],['product','Nama Produk','text'],['stage','Tahapan Stabilitas','select',['Persiapan Protokol','Penyimpanan','Penarikan Sampel','Pengujian Sampel','Evaluasi','Laporan']],['start','Tanggal Mulai','date'],['target','Target Selesai','date'],['owner','PIC','teamselect'],['status','Status Tahapan','select',['Belum Mulai','Berjalan','Menunggu','Selesai','Terlambat']],['progress','Progress (%)','number']]},reports:{title:'Laporan Analisa',fields:[['title','Judul Laporan','text'],['batch','Nomor Batch','text'],['product','Nama Produk','text'],['period','Periode / Titik Waktu','text'],['date','Tanggal Laporan','date'],['targetDate','Target Laporan (14 hari setelah produk selesai)','date'],['author','Penyusun / Analis','teamselect'],['status','Status Dokumen','select',['Draft','Review','Final']],['conclusion','Kesimpulan Analisa','textarea']]},submitTargets:{title:'Target Submit',fields:[['title','Nama / Judul Dokumen','text'],['batch','Nomor Batch','text'],['product','Nama Produk','text'],['owner','PIC / Penyusun','teamselect'],['targetDate','Tanggal Target Submit','date'],['status','Status Submit','select',['Belum Disubmit','Dalam Proses','Sudah Disubmit']],['notes','Catatan','textarea']]}};
+function save(){localStorage.setItem('stabiTrackPro',JSON.stringify(db));if(window.stabiCloud)window.stabiCloud.queueSave(db)}async function clearAllSchedules(){if(!db.schedule.length){alert('Tidak ada jadwal yang perlu dihapus.');return}if(await showThemeConfirm('Hapus SEMUA jadwal pengujian yang tersimpan? Data hasil pengujian, agenda, anggota tim, alur stabilitas, dan laporan tidak akan dihapus.')){db.schedule=[];schedulePage=1;save();renderSchedule();alert('Semua jadwal pengujian berhasil dihapus.')}}function esc(v){return String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}function pill(s){let cl=['Selesai','Memenuhi','Final'].includes(s)?'ok':['Terlambat','Tidak Memenuhi'].includes(s)?'bad':['Dalam Review','Review','Menunggu Sampel','Tinggi','Menunggu'].includes(s)?'warn':['Berjalan','Pengujian','Terjadwal'].includes(s)?'info':'';return `<span class="pill ${cl}">${esc(s||'—')}</span>`}function pct(n){n=Math.max(0,Math.min(100,Number(n)||0));return `<div class="progresscell"><div class="bar"><i style="width:${n}%"></i></div><b>${n}%</b></div>`}function table(key,rows=db[key]){let cols={schedule:[['product','Produk'],['batch','Batch'],['condition','Kondisi'],['point','Titik'],['date','Tanggal'],['analyst','PIC'],['progress','Progress'],['status','Status']],results:[['product','Produk'],['batch','Batch'],['point','Titik'],['parameter','Parameter'],['value','Hasil'],['spec','Spesifikasi'],['analyst','Analis'],['status','Status']],agenda:[['title','Agenda'],['batch','Batch'],['due','Target'],['analyst','PIC'],['priority','Prioritas'],['progress','Progress'],['status','Status']],team:[['name','Nama'],['role','Peran'],['active','Tugas Aktif'],['specialTask','Tugas Khusus'],['email','Kontak']],workflow:[['product','Produk'],['batch','Batch'],['stage','Tahapan'],['start','Mulai'],['target','Target'],['owner','PIC'],['progress','Progress'],['status','Status']],reports:[['title','Laporan'],['batch','Batch'],['period','Periode'],['date','Tanggal'],['author','Penyusun'],['status','Status']]};if(!rows.length)return '<div class="empty">Belum ada data. Gunakan tombol Tambah Data.</div>';return `<div class="tablewrap"><table><thead><tr>${cols[key].map(c=>`<th>${c[1]}</th>`).join('')}<th>Update</th></tr></thead><tbody>${rows.map(r=>`<tr>${cols[key].map(c=>`<td>${c[0]==='progress'?pct(r[c[0]]):c[0]==='status'||c[0]==='priority'?pill(r[c[0]]):['date','due','start','target','completedAt','chamberDate','pullDate','targetDate'].includes(c[0])?formatDateID(r[c[0]]):esc(r[c[0]]||'—')}</td>`).join('')}<td><button class="btn" onclick="openForm('${key}',${r.id})">Edit</button> <button class="btn danger" onclick="del('${key}',${r.id})">×</button></td></tr>`).join('')}</tbody></table></div>`}
+function head(title,desc,key){return `<div class="heading"><div><h2>${title}</h2><p>${desc}</p></div><div class="actions"><button class="btn" onclick="csv('${key}')">Ekspor CSV</button><button class="btn primary" onclick="openForm('${key}')">＋ Tambah / Update</button></div></div>`}function panel(title,body,extra=''){return `<div class="panel"><div class="ph"><h3>${title}</h3>${extra}</div>${body}</div>`}
+
+function addDaysISO(date, days){if(!date)return '';let d=new Date(date+'T12:00:00');d.setDate(d.getDate()+days);return d.toISOString().slice(0,10)}
+function reportDeadline(r){
+ if(r.targetDate)return r.targetDate;
+ let completed=db.schedule.find(s=>s.batch===r.batch&&(s.status==='Selesai'||s.completedAt));
+ return completed?addDaysISO(completed.completedAt||completed.date,14):'';
+}
+function reportLate(r){let target=reportDeadline(r);return !!target&&today()>target&&r.status!=='Final'}
+function monthKey(d){return (d||'').slice(0,7)}
+function monthlyAnalystStats(name){
+ const month=monthKey(today());
+ const allocated=db.schedule.filter(s=>s.analyst===name&&monthKey(s.date)===month).length;
+ const finished=db.reports.filter(r=>(r.author===name||r.analyst===name)&&r.status==='Final'&&monthKey(r.date)===month).length;
+ return {allocated,finished,rate:allocated?Math.min(100,Math.round(finished/allocated*100)):0};
+}
+function reportTeamPerformance(){
+ const month=monthKey(today()),monthLabel=new Date().toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+ return `<section class="panel perf-panel"><div class="ph"><h3>Ringkasan Performa Analis · ${monthLabel}</h3><span class="hint">Laporan berstatus Final pada bulan berjalan dibanding jumlah pembagian jadwal pengujian produk bulan ini</span></div>
+ <div class="perf-grid">${db.team.map(t=>{let st=monthlyAnalystStats(t.name);return `<div class="perf-card"><div class="perf-head"><b>${esc(t.name)}</b><span class="pill ${st.rate>=100?'ok':st.finished?'info':'warn'}">${st.rate}%</span></div><div class="perf-count"><strong>${st.finished}</strong><span>laporan selesai</span></div><div class="perf-bar"><i style="width:${st.rate}%"></i></div><small>${st.allocated} pembagian jadwal pengujian · ${st.finished} laporan Final</small></div>`}).join('')}</div>
+ <p class="hint perf-note">Perhitungan: jumlah laporan analisa berstatus Final dengan tanggal laporan bulan ini ÷ jumlah jadwal pengujian yang dialokasikan kepada analis pada bulan ini. Jika belum ada alokasi, persentase ditampilkan 0%.</p></section>`
+}
+function submitTargetLate(t){return !!t.targetDate&&today()>t.targetDate&&t.status!=='Sudah Disubmit'}
+function submitTargetsTable(rows=db.submitTargets){
+ if(!rows.length)return '<div class="empty">Belum ada target submit. Klik Tambah Target Submit untuk membuat target.</div>';
+ return `<div class="tablewrap"><table><thead><tr><th>Dokumen / Produk</th><th>Batch</th><th>PIC</th><th>Target Submit</th><th>Status</th><th>Catatan</th><th>Update</th></tr></thead><tbody>${rows.slice().sort((a,b)=>(a.targetDate||'').localeCompare(b.targetDate||'')).map(t=>`<tr><td><b>${esc(t.title||'—')}</b><div class="hint">${esc(t.product||'')}</div></td><td>${esc(t.batch||'—')}</td><td>${esc(t.owner||'—')}</td><td>${formatDateID(t.targetDate)}</td><td>${pill(t.status)} ${submitTargetLate(t)?'<span class="deadline-warning">Terlambat</span>':''}</td><td>${esc(t.notes||'—')}</td><td><button class="btn" onclick="openForm('submitTargets',${t.id})">Edit</button> <button class="btn danger" onclick="del('submitTargets',${t.id})">×</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+function reportsView(){
+ const all=db.reports,late=all.filter(reportLate).length,month=monthKey(today());
+ return `<div class="metrics report-metrics"><div class="metric"><label>Total Laporan</label><strong>${all.length}</strong><small>Seluruh dokumen</small></div><div class="metric green-metric"><label>Final Bulan Ini</label><strong>${all.filter(r=>r.status==='Final'&&monthKey(r.date)===month).length}</strong><small>Laporan selesai dianalisa</small></div><div class="metric red-metric"><label>Lewat Target</label><strong>${late}</strong><small>Perlu tindak lanjut</small></div></div>
+ <div class="panel"><div class="filters"><input id="search" placeholder="Cari produk, batch, analis, status…" oninput="filterRows('reports')"><select id="statusFilter" onchange="filterRows('reports')"><option value="">Semua status</option>${statuses('reports').map(s=>`<option>${s}</option>`).join('')}<option value="__late">Lewat target</option></select><button class="btn" onclick="print()">Cetak / PDF</button></div><div id="tableArea">${reportsTable(all)}</div></div>`
+}
+function reportsTable(rows){
+ if(!rows.length)return '<div class="empty">Belum ada laporan.</div>';
+ return `<div class="tablewrap"><table><thead><tr><th>Laporan / Produk</th><th>Batch</th><th>Periode</th><th>Tanggal Laporan</th><th>Target (14 hari)</th><th>Penyusun</th><th>Status</th><th>Peringatan</th><th>Update</th></tr></thead><tbody>${rows.map(r=>{let target=reportDeadline(r),late=reportLate(r);return `<tr><td><b>${esc(r.title||r.product||'—')}</b><div class="hint">${esc(r.product||'')}</div></td><td>${esc(r.batch||'—')}</td><td>${esc(r.period||'—')}</td><td>${esc(r.date||'—')}</td><td>${esc(target||'Menunggu tanggal produk selesai')}</td><td>${esc(r.author||r.analyst||'—')}</td><td>${pill(r.status)}</td><td>${late?'<span class="deadline-warning">⚠ TERLAMBAT · Lewat target</span>':target&&r.status!=='Final'?'<span class="deadline-ok">Dalam batas waktu</span>':r.status==='Final'?'<span class="deadline-ok">✓ Selesai</span>':'—'}</td><td><button class="btn" onclick="openForm('reports',${r.id})">Edit</button> <button class="btn danger" onclick="del('reports',${r.id})">×</button></td></tr>`}).join('')}</tbody></table></div>`
+}
+
+function dashboardView(){
+ const now=new Date(),monthStart=new Date(now.getFullYear(),now.getMonth(),1),monthEnd=new Date(now.getFullYear(),now.getMonth()+1,1),monthLabel=new Intl.DateTimeFormat('id-ID',{month:'long',year:'numeric'}).format(now);
+ const dateOf=r=>r.date||r.pullDate||r.due||r.targetDate||'';
+ const monthlySchedules=db.schedule.filter(r=>{const d=dateOf(r);if(!d)return false;const dt=new Date(d+'T00:00:00');return dt>=monthStart&&dt<monthEnd}).sort((a,b)=>dateOf(a).localeCompare(dateOf(b)));
+ const upcoming=db.schedule.filter(r=>dateOf(r)&&new Date(dateOf(r)+'T23:59:59')>=new Date(now.getFullYear(),now.getMonth(),now.getDate())).sort((a,b)=>dateOf(a).localeCompare(dateOf(b))).slice(0,6);
+ const open=db.schedule.filter(x=>x.status!=='Selesai').length,done=db.agenda.filter(x=>x.status==='Selesai').length,avg=weightedWorkflowAverage(),late=db.schedule.filter(x=>dateOf(x)&&dateOf(x)<today()&&x.status!=='Selesai').length;
+ const reportDone=db.reports.filter(r=>String(r.status||'').toLowerCase()==='final').length,reportTotal=db.reports.length,reportPct=reportTotal?Math.round(reportDone/reportTotal*100):0;
+ const agendaTotal=db.agenda.length,agendaPct=agendaTotal?Math.round(done/agendaTotal*100):0;
+ const resultsTotal=db.results.length,resultsPass=db.results.filter(r=>/memenuhi|lulus|sesuai/i.test(String(r.status||''))).length,resultsPct=resultsTotal?Math.round(resultsPass/resultsTotal*100):0;
+ const calendarRows=upcoming.length?upcoming.map(r=>{const d=dateOf(r),dt=new Date(d+'T00:00:00'),day=dt.toLocaleDateString('id-ID',{day:'2-digit'}),mon=dt.toLocaleDateString('id-ID',{month:'short'});return `<div class="evo-cal-row"><div class="evo-date"><b>${day}</b><small>${mon}</small></div><div><div class="evo-cal-name">${esc(r.product||r.title||'Jadwal Pengujian')}</div><div class="evo-cal-meta">${esc(r.batch||'Tanpa batch')} · ${esc(r.point||r.condition||'Pengujian')} · PIC ${esc(r.analyst||'Belum ditentukan')}</div></div><span class="evo-cal-tag">${esc(r.status||'Terjadwal')}</span></div>`}).join(''):'<div class="empty">Belum ada jadwal mendatang. Tambahkan jadwal untuk mengisi kalender.</div>';
+ const alerts=late?`<div class="evo-alert"><i class="dot"></i><div><b>${late} jadwal terlambat</b><br>Periksa tanggal pengujian dan perbarui statusnya.</div></div>`:'<div class="evo-alert"><i class="dot"></i><div><b>Jadwal terkendali</b><br>Tidak ada jadwal pengujian yang terdeteksi terlambat.</div></div>';
+ const hero=`<section class="evo-hero"><div><div class="evo-kicker">StabiTrack Pro · Evolution</div><h2>Stability Intelligence Center</h2><p>Next Generation Stability Management — pusat kendali untuk memantau jadwal pengujian, progres alur stabilitas, hasil analisa, dan target laporan dalam satu tampilan.</p></div><div class="evo-hero-side"><div class="evo-mini"><small>PROGRAM / JADWAL</small><b>${db.schedule.length}</b><em>${open} masih aktif</em></div><div class="evo-mini"><small>PROGRESS STABILITAS</small><b>${avg}%</b><em>Berbobot</em></div><div class="evo-mini"><small>AGENDA SELESAI</small><b>${done}/${agendaTotal}</b><em>${agendaPct}% selesai</em></div><div class="evo-mini"><small>PERLU PERHATIAN</small><b>${late}</b><em>Jadwal terlambat</em></div></div></section>`;
+ const smartCalendar=`<section class="evo-card"><div class="evo-card-head"><div><strong>Smart Stability Calendar</strong><br><small>Jadwal terdekat · ${monthLabel}</small></div><button class="btn" onclick="go('schedule')">Buka Jadwal</button></div><div class="evo-calendar-list">${calendarRows}</div></section>`;
+ const smartAnalytics=`<section class="evo-card"><div class="evo-card-head"><div><strong>Smart Analytics</strong><br><small>Indikator kinerja dari data aplikasi</small></div><span class="evo-cal-tag">LIVE DATA</span></div><div class="evo-analytics"><div class="evo-analytic"><div class="evo-analytic-top"><b>Progres alur stabilitas</b><strong>${avg}%</strong></div><div class="evo-track"><i style="width:${Math.max(0,Math.min(100,avg))}%"></i></div></div><div class="evo-analytic"><div class="evo-analytic-top"><b>Penyelesaian agenda</b><strong>${agendaPct}%</strong></div><div class="evo-track"><i style="width:${agendaPct}%"></i></div></div><div class="evo-analytic"><div class="evo-analytic-top"><b>Laporan berstatus Final</b><strong>${reportPct}%</strong></div><div class="evo-track"><i style="width:${reportPct}%"></i></div></div><div class="evo-analytic"><div class="evo-analytic-top"><b>Hasil memenuhi spesifikasi</b><strong>${resultsPct}%</strong></div><div class="evo-track"><i style="width:${resultsPct}%"></i></div></div></div><div class="evo-alerts">${alerts}<div class="evo-alert"><i class="dot"></i><div><b>${reportDone} laporan final dari ${reportTotal}</b><br>Pantau penyelesaian laporan dan target submit.</div></div></div></section>`;
+ const blocks={metrics:`<div class="metrics"><div class="metric"><label>Program / Jadwal</label><strong>${db.schedule.length}</strong><small>${open} masih aktif</small></div><div class="metric"><label>Hasil Pengujian</label><strong>${db.results.length}</strong><small>Data parameter tercatat</small></div><div class="metric"><label>Agenda Analisa</label><strong>${db.agenda.length}</strong><small>${done} selesai</small></div><div class="metric"><label>Rata-rata Progress</label><strong>${avg}%</strong><small>Progress alur analisa berbobot</small></div><div class="metric"><label>Jadwal Terlambat</label><strong>${late}</strong><small>Perlu tindak lanjut</small></div></div>`,schedule:panel('Jadwal Pengujian Bulan '+monthLabel,monthlySchedules.length?table('schedule',monthlySchedules):'<div class="empty">Tidak ada jadwal pengujian pada bulan '+monthLabel+'.</div>','<button class="btn" onclick="go(\'schedule\')">Lihat Semua</button>'),agenda:panel('Progress Agenda Analisa',db.agenda.length?db.agenda.map(a=>`<div style="padding:13px 18px;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:12px">${esc(a.title)}</b>${pill(a.status)}</div><div class="hint" style="margin:6px 0">PIC: ${esc(a.analyst)} · Target: ${formatDateID(a.due)}</div>${pct(a.progress)}</div>`).join(''):'<div class="empty">Belum ada agenda</div>'),workflow:panel('Alur Kerja Stabilitas',workflowVisual()),submitTargets:panel('Target Submit',submitTargetsTable(db.submitTargets.filter(t=>t.status!=='Sudah Disubmit')),'<button class="btn" onclick="go(\'submitTargets\')">Kelola Target</button>'),results:panel('Hasil Pengujian',table('results')),team:panel('Anggota Tim',table('team')),progress:panel('Progress Analisa',workflowProgressPanel()),reports:panel('Laporan Analisa',reportsTable(db.reports),'<button class="btn" onclick="go(\'reports\')">Lihat Semua Laporan</button>')};
+ let cfg=appSettings.dashboard||{},vis=cfg.visible||{},order=[...(cfg.order||[]),...defaultDashboardOrder.filter(k=>!(cfg.order||[]).includes(k))],shown=order.filter(k=>blocks[k]&&vis[k]!==false);
+ return `<div class="heading"><div><h2>Next Generation Dashboard</h2><p>Ringkasan operasional dan kecerdasan pemantauan stabilitas.</p></div><div class="actions"><button class="btn" onclick="backup()">Backup Data</button><button class="btn primary" onclick="openForm('schedule')">＋ Jadwal Baru</button></div></div>${hero}<div class="evo-section-title"><h3>Smart Monitoring</h3><small>Kalender & analitik berdasarkan data tersimpan</small></div><div class="evo-grid">${smartCalendar}${smartAnalytics}</div><div class="dashboard-layout">${shown.map((k,i)=>`<div class="dashboard-slot slot-${i+1} part-${k}">${blocks[k]}</div>`).join('')}</div>`;
+}
+function render(){let c=document.getElementById('content'),titles={dashboard:'Dashboard',schedule:'Jadwal Pengujian',results:'Hasil Pengujian',agenda:'Agenda Analisa',team:'Anggota Tim',progress:'Progress Analisa',workflow:'Alur Stabilitas',reports:'Laporan Analisa',submitTargets:'Target Submit',settings:'Pengaturan',help:'Bantuan'};applyBrand();applyFeatureVisibility();document.getElementById('pageTitle').textContent=titles[page]||page;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let open=db.schedule.filter(x=>x.status!=='Selesai').length,done=db.agenda.filter(x=>x.status==='Selesai').length,avg=weightedWorkflowAverage(),late=db.schedule.filter(x=>x.date<today()&&x.status!=='Selesai').length;
+if(page==='schedule'){renderSchedule();return;}if(page==='agenda'){renderAgenda();return;}
+if(page==='settings'){c.innerHTML=settingsView();return;}if(page==='help'){c.innerHTML=helpView();return;}
+if(page==='dashboard'){c.innerHTML=dashboardView()}
+else if(page==='progress'){c.innerHTML=head(titles[page],'Progress dihitung dari bobot penyelesaian enam tahapan alur stabilitas.','workflow')+panel('Bobot Progress Analisa',`<div style="padding:14px 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px">${workflowWeights.map(([n,w])=>`<div class="metric"><label>${n}</label><strong>${w}%</strong></div>`).join('')}</div>`)+panel('Progress Tertimbang per Batch',workflowProgressPanel())}
+else if(page==='workflow'){const linkedCount=(db.workflow||[]).filter(w=>w.sourceType==='agenda').length;c.innerHTML=head(titles[page],'Terhubung otomatis dengan Agenda Analisa. Pilih tahapan saat membuat agenda agar progres batch langsung diperbarui.','workflow')+panel('Alur Stabilitas — Tahapan & Status',workflowVisual())+panel('Sinkronisasi Agenda Analisa',`<div style="padding:12px 18px"><b>${linkedCount} tahapan terhubung otomatis</b><div class="hint" style="margin-top:5px">Perubahan status dan progress agenda akan memperbarui tahapan yang terhubung di sini. Agenda tanpa batch atau tahapan belum dapat ditautkan.</div></div>`)+panel('Daftar Alur per Batch',table('workflow'))}
+else if(page==='submitTargets'){c.innerHTML=head(titles[page],'Kelola tenggat pengiriman dokumen secara terpisah dari Laporan Analisa.','submitTargets')+`<div class="panel"><div class="ph"><div><h3>Daftar Target Submit</h3><small>Catat dan pantau seluruh target pengiriman dokumen.</small></div><button class="btn primary" onclick="openForm('submitTargets')">＋ Tambah Target Submit</button></div>${submitTargetsTable()}</div>`}
+else{let desc={schedule:'Update tanggal, titik waktu, kondisi simpan, PIC, dan status pengujian.',results:'Catat hasil aktual, spesifikasi, analis, dan status review.',agenda:'Kelola tugas analisa, prioritas, target, dan persentase penyelesaian.',team:'Kelola anggota tim, tugas aktif, tugas khusus, dan kontak.',reports:'Kelola dokumen, status review, serta kesimpulan analisa.'};if(page==='reports'){c.innerHTML=head(titles[page],desc[page],page)+reportsView()}else if(page==='team'){c.innerHTML=head(titles[page],desc[page],page)+`<div class="panel"><div class="filters"><input id="search" placeholder="Cari nama, peran, tugas, kontak…" oninput="filterRows('team')"><button class="btn" onclick="print()">Cetak / PDF</button></div><div id="tableArea">${table('team')}</div></div>`+reportTeamPerformance()}else{c.innerHTML=head(titles[page],desc[page],page)+`<div class="panel"><div class="filters"><input id="search" placeholder="Cari produk, batch, PIC, status…" oninput="filterRows('${page}')"><select id="statusFilter" onchange="filterRows('${page}')"><option value="">Semua status</option>${statuses(page).map(s=>`<option>${s}</option>`).join('')}</select><button class="btn" onclick="print()">Cetak / PDF</button></div><div id="tableArea">${table(page)}</div></div>`}}}
+let contextProductId=null;
+function productGroupForId(id){const row=db.schedule.find(x=>x.id===Number(id));if(!row)return [];const key=[row.product||'',row.batch||'',row.protocol||'',row.chamberDate||''].join('¦');return db.schedule.filter(x=>[x.product||'',x.batch||'',x.protocol||'',x.chamberDate||''].join('¦')===key)}
+function showProductMenu(ev,id){ev.preventDefault();contextProductId=Number(id);const menu=document.getElementById('productContextMenu');menu.hidden=false;menu.style.left=Math.min(ev.clientX,window.innerWidth-190)+'px';menu.style.top=Math.min(ev.clientY,window.innerHeight-105)+'px';}
+function hideProductMenu(){const menu=document.getElementById('productContextMenu');if(menu)menu.hidden=true;}
+function editContextProduct(){const id=contextProductId;hideProductMenu();if(id)openProductGroupForm(id)}
+async function deleteContextProduct(){const id=contextProductId;hideProductMenu();const rows=productGroupForId(id);if(!rows.length)return;const label=rows[0].product||'produk ini';if(await showThemeConfirm(`Hapus produk "${label}" beserta seluruh ${rows.length} jadwal titik pengujiannya? Data hasil pengujian dan laporan tidak ikut dihapus.`)){const ids=new Set(rows.map(x=>x.id));db.schedule=db.schedule.filter(x=>!ids.has(x.id));save();renderSchedule();}}
+function openProductGroupForm(id){const rows=productGroupForId(id);if(!rows.length)return;const r=rows[0];editKey='scheduleGroup';editId=id;document.getElementById('modalTitle').textContent='Edit Data Produk & Jadwal';const fields=[['product','Nama Produk','text'],['category','Kategori Obat','select',['Obat','OTSK','Suplemen']],['dosageForm','Jenis Sediaan','select',['Kaplet','KSS','Tablet','TSS','Kapsul','Sirup','Suspensi','Drops','DS']],['batch','Nomor Batch','text'],['protocol','Nomor Protokol','text'],['condition','Kondisi Penyimpanan','text'],['studyStart','Tanggal Mulai / T0','date'],['chamberDate','Tanggal Masuk Chamber','date'],['chamber','Lokasi Sampel / Chamber','text'],['analyst','PIC Analis','teamselect'],['notes','Keterangan','textarea']];document.getElementById('formgrid').innerHTML=fields.map(([n,l,t,opts])=>`<div class="field ${t==='textarea'?'full':''}"><label>${l}</label>${t==='textarea'?`<textarea name="${n}">${esc(r[n]||'')}</textarea>`:t==='select'?`<select name="${n}"><option value="">Pilih ${l.toLowerCase()}</option>${(opts||[]).map(o=>`<option value="${esc(o)}" ${r[n]===o?'selected':''}>${esc(o)}</option>`).join('')}${r[n]&&!(opts||[]).includes(r[n])?`<option value="${esc(r[n])}" selected>${esc(r[n])}</option>`:''}</select>`:t==='teamselect'?`<select name="${n}">${teamSelectOptions(r[n])}</select>`:`<input name="${n}" type="${t}" value="${esc(n==='studyStart'?(r.studyStart||rows.find(x=>/^T0\b/i.test(x.point||''))?.date||''):(r[n]??''))}">`}</div>`).join('');document.getElementById('modalbg').style.display='flex';}
+document.addEventListener('click',e=>{if(!e.target.closest('#productContextMenu'))hideProductMenu()});document.addEventListener('scroll',hideProductMenu,true);window.addEventListener('resize',hideProductMenu);
+
+const scheduleColumnDefs=[['no','No'],['product','Nama Produk'],['category','Kategori Obat'],['dosageForm','Jenis Sediaan'],['batch','No Batch'],['start','Tanggal Mulai'],['finish','Tanggal Selesai'],['points','Jumlah Titik']];
+function getScheduleColumns(){try{const saved=JSON.parse(localStorage.getItem('stabi_schedule_columns')||'null');return Array.isArray(saved)?saved:scheduleColumnDefs.map(x=>x[0]);}catch(e){return scheduleColumnDefs.map(x=>x[0]);}}
+function toggleScheduleColumn(key,checked){let cols=getScheduleColumns();cols=checked?[...new Set([...cols,key])]:cols.filter(x=>x!==key);if(!cols.length)cols=['product'];localStorage.setItem('stabi_schedule_columns',JSON.stringify(cols));renderSchedule();}
+function renderScheduleDetailRows(items){return (items||[]).filter(r=>{const m=String(r.point||'').match(/T(\d+)/i);return m&&Number(m[1])>=3}).slice().sort((a,b)=>{const n=x=>Number((String(x.point||'').match(/T(\d+)/i)||[])[1]||0);return n(a)-n(b)||String(a.condition||'').localeCompare(String(b.condition||''))}).map(r=>`<tr><td>${esc(r.point||'—')}</td><td><span class="condition-chip">${esc(r.condition||'—')}</span></td><td>${esc(r.batch||'—')}</td><td>${esc(r.protocol||'—')}</td><td>${formatDateID(r.chamberDate||r.date||'')}</td><td>${formatDateID(r.pullDate||r.date||'')}</td><td>${esc(r.chamber||'—')}</td><td>${esc(r.analyst||'—')}</td><td>${pill(r.status)}</td><td>${esc(r.notes||'—')}</td><td><button class="btn" onclick="openForm('schedule',${r.id})">Edit</button> <button class="btn danger" onclick="del('schedule',${r.id})">Hapus</button></td></tr>`).join('')}
+function scheduleSummaryCell(key,g,i){const r=g.items[0]||{};const n=(schedulePage-1)*schedulePageSize+i+1;switch(key){case'no':return `<td>${n}</td>`;case'product':return `<td class="product-cell"><details class="product-details"><summary tabindex="0" role="button" aria-label="Buka detail jadwal ${esc(g.product)}"><strong>${esc(g.product)}</strong><small class="hint">Klik untuk melihat detail ▾</small></summary><div class="product-detail-content"><div class="product-info-grid"><div><small>Nama Produk</small><b>${esc(r.product||'—')}</b></div><div><small>Kategori Obat</small><b>${esc(r.category||'—')}</b></div><div><small>Jenis Sediaan</small><b>${esc(r.dosageForm||'—')}</b></div><div><small>Nomor Batch</small><b>${esc(r.batch||'—')}</b></div><div><small>Nomor Protokol</small><b>${esc(r.protocol||'—')}</b></div><div><small>Kondisi Penyimpanan</small><b>${esc(r.condition||'—')}</b></div><div><small>Tanggal Mulai</small><b>${formatDateID(g.startDate)}</b></div><div><small>Tanggal Selesai</small><b>${formatDateID(g.finishDate)}</b></div><div><small>Tanggal Masuk Chamber</small><b>${formatDateID(r.chamberDate||'')}</b></div><div><small>Lokasi Sampel / Chamber</small><b>${esc(r.chamber||'—')}</b></div><div><small>PIC Analis</small><b>${esc(r.analyst||'—')}</b></div><div><small>Keterangan</small><b>${esc(r.notes||'—')}</b></div></div><h4>Jadwal Pengujian Otomatis</h4><div class="tablewrap"><table class="nested-schedule"><thead><tr><th>Titik</th><th>Kondisi</th><th>Batch</th><th>Protokol</th><th>Masuk Chamber</th><th>Tanggal Intake / Pull</th><th>Lokasi Sampel</th><th>PIC</th><th>Status</th><th>Keterangan</th><th>Update</th></tr></thead><tbody>${renderScheduleDetailRows(g.items)}</tbody></table></div></div></details></td>`;case'category':return `<td>${esc(r.category||'—')}</td>`;case'dosageForm':return `<td>${esc(r.dosageForm||'—')}</td>`;case'batch':return `<td>${esc(r.batch||'—')}</td>`;case'start':return `<td>${formatDateID(g.startDate)}</td>`;case'finish':return `<td>${formatDateID(g.finishDate)}</td>`;case'points':return `<td>${g.items.filter(x=>{const m=String(x.point||'').match(/T(\d+)/i);return m&&Number(m[1])>=3}).length} titik</td>`;default:return '<td>—</td>';}}
+function scheduleColumnPicker(){const cols=getScheduleColumns();return `<details class="schedule-column-picker"><summary class="btn">⚙ Atur Kolom</summary><div class="schedule-column-menu"><b>Tampilkan kolom</b>${scheduleColumnDefs.map(([k,l])=>`<label><input type="checkbox" ${cols.includes(k)?'checked':''} onchange="toggleScheduleColumn('${k}',this.checked)"> ${l}</label>`).join('')}<small>Pengaturan tersimpan otomatis.</small></div></details>`;}
+const importedStabilityCohorts=[{"product":"Truvit","t0":"2026-07-31","dates":{"T3":"2026-10-31","T6":"2027-01-31","T9":"2027-04-30","T12":"2027-07-31","T18":"2028-01-31","T24":"2028-07-31","T36":"2029-07-31","T48":"2030-07-31","T60":"2031-07-31"}},{"product":"Truvit","t0":"2026-07-22","dates":{"T3":"2026-10-22","T6":"2027-01-22","T9":"2027-04-22","T12":"2027-07-22","T18":"2028-01-22","T24":"2028-07-22","T36":"2029-07-22","T48":"2030-07-22","T60":"2031-07-22"}},{"product":"Fucotrap 50","t0":"2026-07-21","dates":{"T3":"2026-10-21","T6":"2027-01-21","T9":"2027-04-21","T12":"2027-07-21","T18":"2028-01-21","T24":"2028-07-21","T36":"2029-07-21","T48":"2030-07-21","T60":"2031-07-21"}},{"product":"Fucotrap 100","t0":"2026-07-21","dates":{"T3":"2026-10-21","T6":"2027-01-21","T9":"2027-04-21","T12":"2027-07-21","T18":"2028-01-21","T24":"2028-07-21","T36":"2029-07-21","T48":"2030-07-21","T60":"2031-07-21"}},{"product":"Solacort","t0":"2026-06-24","dates":{"T3":"2026-09-24","T6":"2026-12-24","T9":"2027-03-24","T12":"2027-06-24","T18":"2027-12-24","T24":"2028-06-24","T36":"2029-06-24","T48":"2030-06-24","T60":"2031-06-24"}},{"product":"Fucotrap","t0":"2026-01-22","dates":{"T3":"2026-04-22","T6":"2026-07-22","T9":"2026-10-22","T12":"2027-01-22","T18":"2027-07-22","T24":"2028-01-22","T36":"2029-01-22","T48":"2030-01-22","T60":"2031-01-22"}},{"product":"Solathim","t0":"2026-04-08","dates":{"T3":"2026-07-08","T6":"2026-10-08","T9":"2027-01-08","T12":"2027-04-08","T18":"2027-10-08","T24":"2028-04-08","T36":"2029-04-08","T48":"2030-04-08","T60":"2031-04-08"}},{"product":"Solvitral","t0":"2026-06-04","dates":{"T3":"2026-09-04","T6":"2026-12-04","T9":"2027-03-04","T12":"2027-06-04","T18":"2027-12-04","T24":"2028-06-04","T36":"2029-06-04","T48":"2030-06-04","T60":"2031-06-04"}},{"product":"SOLAFLU","t0":"2029-06-11","dates":{"T3":"2029-09-11","T6":"2029-12-11","T9":"2030-03-11","T12":"2030-06-11","T18":"2030-12-11","T24":"2031-06-11","T36":"2032-06-11","T48":"2033-06-11","T60":"2034-06-11"}},{"product":"Imunlas","t0":"2026-01-27","dates":{"T3":"2026-04-27","T6":"2026-07-27","T9":"2026-10-27","T12":"2027-01-27","T18":"2027-07-27","T24":"2028-01-27","T36":"2029-01-27","T48":"2030-01-27","T60":"2031-01-27"}},{"product":"Solvitron","t0":"2026-04-07","dates":{"T3":"2026-07-07","T6":"2026-10-07","T9":"2027-01-07","T12":"2027-04-07","T18":"2027-10-07","T24":"2028-04-07","T36":"2029-04-07","T48":"2030-04-07","T60":"2031-04-07"}},{"product":"SOLVITA Q10","t0":"2026-02-19","dates":{"T3":"2026-05-19","T6":"2026-08-19","T9":"2026-11-19","T12":"2027-02-19","T18":"2027-08-19","T24":"2028-02-19","T36":"2029-02-19","T48":"2030-02-19","T60":"2031-02-19"}},{"product":"SOLVITA MAX","t0":"2026-09-28","dates":{"T3":"2026-12-28","T6":"2027-03-28","T9":"2027-06-28","T12":"2027-09-28","T18":"2028-03-28","T24":"2028-09-28","T36":"2029-09-28","T48":"2030-09-28","T60":"2031-09-28"}},{"product":"Solvita DK - Botol","t0":"2026-07-06","dates":{"T3":"2026-10-06","T6":"2027-01-06","T9":"2027-04-06","T12":"2027-07-06","T18":"2028-01-06","T24":"2028-07-06","T36":"2029-07-06","T48":"2030-07-06","T60":"2031-07-06"}},{"product":"Folaten","t0":"2025-11-21","dates":{"T3":"2026-02-21","T6":"2026-05-21","T9":"2026-08-21","T12":"2026-11-21","T18":"2027-05-21","T24":"2027-11-21","T36":"2028-11-21","T48":"2029-11-21","T60":"2030-11-21"}},{"product":"Tenasol","t0":"2026-05-06","dates":{"T3":"2026-08-06","T6":"2026-11-06","T9":"2027-02-06","T12":"2027-05-06","T18":"2027-11-06","T24":"2028-05-06","T36":"2029-05-06","T48":"2030-05-06","T60":"2031-05-06"}},{"product":"FERROLAS DROPS","t0":"2026-05-18","dates":{"T3":"2026-08-18","T6":"2026-11-18","T9":"2027-02-18","T12":"2027-05-18","T18":"2027-11-18","T24":"2028-05-18","T36":"2029-05-18","T48":"2030-05-18","T60":"2031-05-18"}},{"product":"FERROLAS","t0":"2026-10-19","dates":{"T3":"2027-01-19","T6":"2027-04-19","T9":"2027-07-19","T12":"2027-10-19","T18":"2028-04-19","T24":"2028-10-19","T36":"2029-10-19","T48":"2030-10-19","T60":"2031-10-19"}},{"product":"SOLBACTIN - N","t0":"2026-11-05","dates":{"T3":"2027-02-05","T6":"2027-05-05","T9":"2027-08-05","T12":"2027-11-05","T18":"2028-05-05","T24":"2028-11-05","T36":"2029-11-05","T48":"2030-11-05","T60":"2031-11-05"}},{"product":"CURBEXON DROPS","t0":"2026-06-25","dates":{"T3":"2026-09-25","T6":"2026-12-25","T9":"2027-03-25","T12":"2027-06-25","T18":"2027-12-25","T24":"2028-06-25","T36":"2029-06-25","T48":"2030-06-25","T60":"2031-06-25"}},{"product":"SOLVITA BABY DROPS","t0":"2026-06-26","dates":{"T3":"2026-09-26","T6":"2026-12-26","T9":"2027-03-26","T12":"2027-06-26","T18":"2027-12-26","T24":"2028-06-26","T36":"2029-06-26","T48":"2030-06-26","T60":"2031-06-26"}},{"product":"Vierfolic Kaplet Kunyah","t0":"2026-08-07","dates":{"T3":"2026-11-07","T6":"2027-02-07","T9":"2027-05-07","T12":"2027-08-07","T18":"2028-02-07","T24":"2028-08-07","T36":"2029-08-07","T48":"2030-08-07","T60":"2031-08-07"}},{"product":"Solvita Nails, Hair & Skin","t0":"2026-10-09","dates":{"T3":"2027-01-09","T6":"2027-04-09","T9":"2027-07-09","T12":"2027-10-09","T18":"2028-04-09","T24":"2028-10-09","T36":"2029-10-09","T48":"2030-10-09","T60":"2031-10-09"}},{"product":"Fortusin 60","t0":"2025-02-25","dates":{"T3":"2025-05-25","T6":"2025-08-25","T9":"2025-11-25","T12":"2026-02-25","T18":"2026-08-25","T24":"2027-02-25","T36":"2028-02-25","T48":"2029-02-25","T60":"2030-02-25"}},{"product":"Fortusin 100","t0":"2025-02-25","dates":{"T3":"2025-05-25","T6":"2025-08-25","T9":"2025-11-25","T12":"2026-02-25","T18":"2026-08-25","T24":"2027-02-25","T36":"2028-02-25","T48":"2029-02-25","T60":"2030-02-25"}},{"product":"Solvita grow","t0":"2025-10-16","dates":{"T3":"2026-01-16","T6":"2026-04-16","T9":"2026-07-16","T12":"2026-10-16","T18":"2027-04-16","T24":"2027-10-16","T36":"2028-10-16","T48":"2029-10-16","T60":"2030-10-16"}},{"product":"Cetrol","t0":"2025-11-25","dates":{"T3":"2026-02-25","T6":"2026-05-25","T9":"2026-08-25","T12":"2026-11-25","T18":"2027-05-25","T24":"2027-11-25","T36":"2028-11-25","T48":"2029-11-25","T60":"2030-11-25"}},{"product":"Fasrest","t0":"2025-04-28","dates":{"T3":"2025-07-28","T6":"2025-10-28","T9":"2026-01-28","T12":"2026-04-28","T18":"2026-10-28","T24":"2027-04-28","T36":"2028-04-28","T48":"2029-04-28","T60":"2030-04-28"}},{"product":"Solvita NHS","t0":"2025-06-18","dates":{"T3":"2025-09-18","T6":"2025-12-18","T9":"2026-03-18","T12":"2026-06-18","T18":"2026-12-18","T24":"2027-06-18","T36":"2028-06-18","T48":"2029-06-18","T60":"2030-06-18"}},{"product":"Nystatin Drops","t0":"2025-09-12","dates":{"T3":"2025-12-12","T6":"2026-03-12","T9":"2026-06-12","T12":"2026-09-12","T18":"2027-03-12","T24":"2027-09-12","T36":"2028-09-12","T48":"2029-09-12","T60":"2030-09-12"}},{"product":"Solvita DK - Strip","t0":"2025-10-23","dates":{"T3":"2026-01-23","T6":"2026-04-23","T9":"2026-07-23","T12":"2026-10-23","T18":"2027-04-23","T24":"2027-10-23","T36":"2028-10-23","T48":"2029-10-23","T60":"2030-10-23"}},{"product":"Curbex D Max","t0":"2025-10-24","dates":{"T3":"2026-01-24","T6":"2026-04-24","T9":"2026-07-24","T12":"2026-10-24","T18":"2027-04-24","T24":"2027-10-24","T36":"2028-10-24","T48":"2029-10-24","T60":"2030-10-24"}},{"product":"Armolas","t0":"2025-12-19","dates":{"T3":"2026-03-19","T6":"2026-06-19","T9":"2026-09-19","T12":"2026-12-19","T18":"2027-06-19","T24":"2027-12-19","T36":"2028-12-19","T48":"2029-12-19","T60":"2030-12-19"}},{"product":"Solaflu","t0":"2025-03-17","dates":{"T3":"2025-06-17","T6":"2025-09-17","T9":"2025-12-17","T12":"2026-03-17","T18":"2026-09-17","T24":"2027-03-17","T36":"2028-03-17","T48":"2029-03-17","T60":"2030-03-17"}},{"product":"Nodiz","t0":"2025-11-19","dates":{"T3":"2026-02-19","T6":"2026-05-19","T9":"2026-08-19","T12":"2026-11-19","T18":"2027-05-19","T24":"2027-11-19","T36":"2028-11-19","T48":"2029-11-19","T60":"2030-11-19"}},{"product":"Curbexvit","t0":"2024-08-05","dates":{"T3":"2024-11-05","T6":"2025-02-05","T9":"2025-05-05","T12":"2025-08-05","T18":"2026-02-05","T24":"2026-08-05","T36":"2027-08-05","T48":"2028-08-05","T60":"2029-08-05"}},{"product":"Ascolas Neo","t0":"2025-10-27","dates":{"T3":"2026-01-27","T6":"2026-04-27","T9":"2026-07-27","T12":"2026-10-27","T18":"2027-04-27","T24":"2027-10-27","T36":"2028-10-27","T48":"2029-10-27","T60":"2030-10-27"}},{"product":"Viermam","t0":"2025-09-30","dates":{"T3":"2025-12-30","T6":"2026-03-30","T9":"2026-06-30","T12":"2026-09-30","T18":"2027-03-30","T24":"2027-09-30","T36":"2028-09-30","T48":"2029-09-30","T60":"2030-09-30"}},{"product":"Methysol 4mg","t0":"2025-12-03","dates":{"T3":"2026-03-03","T6":"2026-06-03","T9":"2026-09-03","T12":"2026-12-03","T18":"2027-06-03","T24":"2027-12-03","T36":"2028-12-03","T48":"2029-12-03","T60":"2030-12-03"}},{"product":"Methysol 16mg","t0":"2025-12-03","dates":{"T3":"2026-03-03","T6":"2026-06-03","T9":"2026-09-03","T12":"2026-12-03","T18":"2027-06-03","T24":"2027-12-03","T36":"2028-12-03","T48":"2029-12-03","T60":"2030-12-03"}},{"product":"Curbexon","t0":"2025-12-24","dates":{"T3":"2026-03-24","T6":"2026-06-24","T9":"2026-09-24","T12":"2026-12-24","T18":"2027-06-24","T24":"2027-12-24","T36":"2028-12-24","T48":"2029-12-24","T60":"2030-12-24"}},{"product":"Kamolas Drops","t0":"2025-12-24","dates":{"T3":"2026-03-24","T6":"2026-06-24","T9":"2026-09-24","T12":"2026-12-24","T18":"2027-06-24","T24":"2027-12-24","T36":"2028-12-24","T48":"2029-12-24","T60":"2030-12-24"}}];
+function importStabilitySchedule(){
+ if(!Array.isArray(db.schedule))db.schedule=[];
+ if(db.schedule.some(x=>x.sourceSchedule2025_2026===true))return;
+ const generated=[];
+ const toWorkday=date=>{if(!date)return '';const d=new Date(date+'T12:00:00');const day=d.getDay();if(day===6)d.setDate(d.getDate()+2);else if(day===0)d.setDate(d.getDate()+1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ importedStabilityCohorts.forEach((cohort,idx)=>{
+  const base=cohort.t0;
+  const add=(point,date,condition='Realtime')=>{const pull=point==='T0'?base:toWorkday(date);generated.push({id:Date.now()+idx*20+generated.length+1,product:cohort.product,dosageForm:'',batch:'',protocol:'',condition,point,date:pull,studyStart:base,chamberDate:base,pullDate:pull,chamber:'',parameter:'',analyst:'',notes:'Jadwal awal dari data stabilitas 2025–2026',status:'Terjadwal',progress:0,endPoint:60,sourceSchedule2025_2026:true})};
+  add('T0',base);
+  ['T3','T6','T9','T12','T18','T24','T36','T48','T60'].forEach(point=>{
+   const date=cohort.dates[point];if(!date)return;
+   if(point==='T3'||point==='T6'){add(point,date,'Realtime');add(point,date,'Accelerated')}else add(point,date,'Realtime');
+  });
+ });
+ db.schedule.push(...generated);save();
+ localStorage.setItem('stabiTrackImportedSchedule2025_2026','1');
+}
+importStabilitySchedule();
+
+
+function renderSchedule(){
+ const c=document.getElementById('content');
+ const total=db.schedule.length,done=db.schedule.filter(x=>x.status==='Selesai').length,late=db.schedule.filter(x=>(x.status==='Terlambat'||(x.date<today()&&x.status!=='Selesai'))).length,active=db.schedule.filter(x=>['Pengujian','Berjalan','Review'].includes(x.status)).length;
+ const q=(document.getElementById('scheduleSearch')?.value||'').toLowerCase(),condition=document.getElementById('conditionFilter')?.value||'',status=document.getElementById('scheduleStatusFilter')?.value||'';
+ const rows=db.schedule.filter(r=>Object.values(r).some(v=>String(v??'').toLowerCase().includes(q))&&(!condition||r.condition===condition)&&(!status||r.status===status));
+ const grouped=new Map();rows.forEach(r=>{const key=[r.product||'',r.batch||'',r.protocol||'',r.chamberDate||''].join('¦');if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(r)});
+ const products=[...grouped.entries()].map(([key,items])=>({key,items,product:items[0].product||'Produk tanpa nama',t0:items.find(x=>/^T0\b/i.test(x.point||''))||items.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''))[0],startDate:items[0].studyStart||items.find(x=>/^T0\b/i.test(x.point||''))?.date||items[0].chamberDate||'',finishDate:items.reduce((max,x)=>{const d=x.pullDate||x.date||'';return d>max?d:max},''),points:[...new Set(items.filter(x=>{const m=String(x.point||'').match(/T(\d+)/i);return m&&Number(m[1])>=3}).map(x=>String(x.point||'').match(/T\d+/i)[0].toUpperCase()))]}));
+ const pages=Math.max(1,Math.ceil(products.length/schedulePageSize));schedulePage=Math.min(schedulePage,pages);const shown=products.slice((schedulePage-1)*schedulePageSize,schedulePage*schedulePageSize);
+ const detailRows=items=>items.filter(r=>{const m=String(r.point||'').match(/T(\d+)/i);return m&&Number(m[1])>=3}).slice().sort((a,b)=>{const n=x=>Number((String(x.point||'').match(/T(\d+)/i)||[])[1]||0);return n(a)-n(b)||String(a.condition||'').localeCompare(String(b.condition||''))}).map(r=>`<tr><td>${esc(r.point||'—')}</td><td><span class="condition-chip">${esc(r.condition||'—')}</span></td><td>${esc(r.batch||'—')}</td><td>${esc(r.protocol||'—')}</td><td>${formatDateID(r.chamberDate||r.date||'')}</td><td>${formatDateID(r.pullDate||r.date||'')}</td><td>${esc(r.chamber||'—')}</td><td>${esc(r.analyst||'—')}</td><td>${pill(r.status)}</td><td>${esc(r.notes||'—')}</td><td><button class="btn" onclick="openForm('schedule',${r.id})">Edit</button> <button class="btn danger" onclick="del('schedule',${r.id})">Hapus</button></td></tr>`).join('');
+ c.innerHTML=head('Jadwal Pengujian','Daftar produk ditampilkan ringkas. Klik nama produk untuk melihat rincian. Klik kanan pada produk untuk mengedit atau menghapus seluruh jadwal produk tersebut.','schedule')+
+ `<div class="metrics schedule-metrics"><div class="metric blue-metric"><label>▦ &nbsp; Total Jadwal</label><strong>${total}</strong><small>Seluruh titik pengujian</small></div><div class="metric amber-metric"><label>◷ &nbsp; Sedang Berjalan</label><strong>${active}</strong><small>Aktif diproses</small></div><div class="metric red-metric"><label>⚠ &nbsp; Terlambat</label><strong>${late}</strong><small>Butuh perhatian</small></div><div class="metric green-metric"><label>✓ &nbsp; Selesai</label><strong>${done}</strong><small>Jadwal diselesaikan</small></div></div>`+
+ `<div class="panel schedule-panel"><div class="filters schedule-filters"><input id="scheduleSearch" placeholder="⌕  Cari nama produk, batch, atau no protokol…" value="${esc(q)}"><select id="conditionFilter"><option value="">Kondisi Penyimpanan: Semua</option>${[...new Set(db.schedule.map(x=>x.condition).filter(Boolean))].map(v=>`<option ${condition===v?'selected':''}>${esc(v)}</option>`).join('')}</select><select id="scheduleStatusFilter"><option value="">Status: Semua</option>${statuses('schedule').map(v=>`<option ${status===v?'selected':''}>${esc(v)}</option>`).join('')}</select><button class="btn primary" onclick="openForm('schedule')">＋ Tambah Jadwal</button><button class="btn danger" onclick="clearAllSchedules()">Hapus Semua Jadwal</button>${scheduleColumnPicker()}</div>`+
+ `<div class="tablewrap schedule-table product-group-table"><table><thead><tr>${getScheduleColumns().map(k=>`<th>${(scheduleColumnDefs.find(x=>x[0]===k)||[k,k])[1]}</th>`).join('')}</tr></thead><tbody>${shown.length?shown.map((g,i)=>`<tr class="product-summary-row" oncontextmenu="showProductMenu(event,${g.items[0].id})">${getScheduleColumns().map(k=>scheduleSummaryCell(k,g,i)).join('')}</tr>`).join(''):`<tr><td colspan="${getScheduleColumns().length}" class="empty">Tidak ada jadwal yang sesuai filter.</td></tr>`}</tbody></table></div><div class="schedule-pagination"><span>Menampilkan ${products.length?((schedulePage-1)*schedulePageSize+1):0}–${Math.min(schedulePage*schedulePageSize,products.length)} dari ${products.length} produk</span><div><button class="btn" ${schedulePage<=1?'disabled':''} onclick="schedulePage--;renderSchedule()">‹ Sebelumnya</button> ${Array.from({length:pages},(_,i)=>`<button class="btn ${schedulePage===i+1?'primary':''}" onclick="schedulePage=${i+1};renderSchedule()">${i+1}</button>`).join('')} <button class="btn" ${schedulePage>=pages?'disabled':''} onclick="schedulePage++;renderSchedule()">Selanjutnya ›</button></div></div></div>`;
+ document.getElementById('scheduleSearch').oninput=()=>{schedulePage=1;renderSchedule()};document.getElementById('conditionFilter').onchange=()=>{schedulePage=1;renderSchedule()};document.getElementById('scheduleStatusFilter').onchange=()=>{schedulePage=1;renderSchedule()};
+}
+function agendaDateTasks(date){return db.agenda.filter(a=>(a.due||'')===date)}
+function agendaTaskCard(a){return `<div class="agenda-task"><div class="agenda-task-top"><strong>${esc(a.title||'Agenda tanpa judul')}</strong>${pill(a.status)}</div><div class="agenda-task-meta">Batch: ${esc(a.batch||'—')} · PIC: ${esc(a.analyst||'—')} · Target: ${esc(a.due||'—')}</div><div class="agenda-task-bottom">${pct(a.progress)}<span class="agenda-priority ${a.priority==='Tinggi'?'priority-high':''}">${esc(a.priority||'Normal')}</span><button class="btn" onclick="openForm('agenda',${a.id})">Edit</button></div></div>`}
+function selectAgendaDate(date){selectedAgendaDate=date;renderAgenda()}
+function changeAgendaMonth(delta){agendaMonth+=delta;if(agendaMonth<0){agendaMonth=11;agendaYear--}if(agendaMonth>11){agendaMonth=0;agendaYear++}renderAgenda()}
+function renderAgenda(){
+ const c=document.getElementById('content'),monthNames=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+ const first=new Date(agendaYear,agendaMonth,1),days=new Date(agendaYear,agendaMonth+1,0).getDate(),offset=(first.getDay()+6)%7,prevDays=new Date(agendaYear,agendaMonth,0).getDate();
+ const active=db.agenda.filter(a=>['Berjalan','Menunggu Review'].includes(a.status));
+ let cells='';for(let i=0;i<42;i++){let day=i-offset+1,date,muted=false;if(day<1){date=new Date(agendaYear,agendaMonth-1,prevDays+day);muted=true}else if(day>days){date=new Date(agendaYear,agendaMonth+1,day-days);muted=true}else date=new Date(agendaYear,agendaMonth,day);let iso=`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`,tasks=agendaDateTasks(iso),isToday=iso===today();cells+=`<button class="calendar-day ${muted?'outside':''} ${iso===selectedAgendaDate?'selected':''} ${isToday?'today':''}" onclick="selectAgendaDate('${iso}')"><span class="day-number">${date.getDate()}</span>${tasks.length?`<span class="day-count">${tasks.length} agenda</span><span class="day-dots">${tasks.slice(0,3).map(t=>`<i class="${t.status==='Selesai'?'dot-done':t.status==='Berjalan'?'dot-active':'dot-default'}"></i>`).join('')}</span>`:''}</button>`}
+ c.innerHTML=head('Agenda Analisa','Kalender bulanan agenda, target pekerjaan, dan tugas yang sedang dikerjakan.','agenda')+`<div class="agenda-layout"><section class="panel calendar-panel"><div class="calendar-head"><button class="btn" onclick="changeAgendaMonth(-1)">‹ Bulan sebelumnya</button><h3>${monthNames[agendaMonth]} ${agendaYear}</h3><button class="btn" onclick="changeAgendaMonth(1)">Bulan berikutnya ›</button></div><div class="calendar-weekdays">${['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(d=>`<div>${d}</div>`).join('')}</div><div class="calendar-grid">${cells}</div><div class="calendar-legend"><span><i class="dot-active"></i> Berjalan</span><span><i class="dot-default"></i> Agenda</span><span><i class="dot-done"></i> Selesai</span></div></section><section class="panel agenda-detail"><div class="ph"><div><h3>Agenda tanggal ${new Date(selectedAgendaDate+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</h3><small>Klik tanggal pada kalender untuk melihat agenda</small></div><button class="btn primary" onclick="agendaPrefillDate='${selectedAgendaDate}';openForm('agenda')">＋ Tambah Agenda</button></div><div class="agenda-task-list">${agendaDateTasks(selectedAgendaDate).length?agendaDateTasks(selectedAgendaDate).map(agendaTaskCard).join(''):'<div class="empty">Belum ada agenda pada tanggal ini.</div>'}</div></section><section class="panel agenda-detail ongoing"><div class="ph"><div><h3>Agenda yang Sedang Dikerjakan</h3><small>Daftar tugas dengan status Berjalan atau Menunggu Review</small></div><span class="pill info">${active.length} tugas aktif</span></div><div class="agenda-task-list">${active.length?active.map(agendaTaskCard).join(''):'<div class="empty">Tidak ada agenda yang sedang dikerjakan.</div>'}</div></section></div>`;
+}
+function inferAgendaStage(a){
+ const explicit=workflowStageKey(a.stage);if(explicit&&workflowWeights.some(x=>x[0]===explicit))return explicit;
+ const t=String(a.title||'').toLowerCase();
+ if(/protokol|dokumen.*stabilitas/.test(t))return 'Persiapan Protokol';
+ if(/penyimpanan|masuk chamber|chamber/.test(t))return 'Penyimpanan';
+ if(/tarik|penarikan|pull|sampling|ambil sampel/.test(t))return 'Penarikan Sampel';
+ if(/uji|pengujian|analisa|analisis|parameter|hasil/.test(t))return 'Pengujian Sampel';
+ if(/evaluasi|review hasil|kajian/.test(t))return 'Evaluasi';
+ if(/laporan|finalisasi laporan/.test(t))return 'Laporan';
+ return '';
+}
+function syncAgendaToWorkflow(a){
+ if(!a)return;
+ const stage=inferAgendaStage(a),batch=String(a.batch||'').trim();
+ const existingIndex=(db.workflow||[]).findIndex(w=>String(w.sourceAgendaId||'')===String(a.id));
+ if(!batch||!stage){if(existingIndex>=0)db.workflow.splice(existingIndex,1);return;}
+ const scheduled=(db.schedule||[]).find(s=>String(s.batch||'').trim()===batch);
+ const statusMap={'Belum Mulai':'Belum Mulai','Berjalan':'Berjalan','Menunggu Review':'Menunggu','Selesai':'Selesai','Ditunda':'Belum Mulai'};
+ const linked={id:existingIndex>=0?db.workflow[existingIndex].id:Date.now()+Number(a.id||0)%100000,sourceAgendaId:a.id,sourceType:'agenda',batch,product:scheduled?.product||a.product||'—',stage,start:a.start||today(),target:a.due||'',owner:a.analyst||'',status:statusMap[a.status]||'Belum Mulai',progress:a.status==='Selesai'?100:Math.max(0,Math.min(100,Number(a.progress)||0)),agendaTitle:a.title||''};
+ if(existingIndex>=0)db.workflow[existingIndex]={...db.workflow[existingIndex],...linked};else db.workflow.push(linked);
+}
+function syncAllAgendaToWorkflow(){(db.agenda||[]).forEach(syncAgendaToWorkflow);}
+const workflowWeights=[['Persiapan Protokol',10],['Penyimpanan',10],['Penarikan Sampel',5],['Pengujian Sampel',50],['Evaluasi',10],['Laporan',15]];
+function workflowStageKey(stage){const s=String(stage||'').toLowerCase().trim();if(s.includes('protokol'))return 'Persiapan Protokol';if(s.includes('penyimpanan'))return 'Penyimpanan';if(s.includes('penarikan'))return 'Penarikan Sampel';if(s.includes('pengujian'))return 'Pengujian Sampel';if(s.includes('evaluasi'))return 'Evaluasi';if(s.includes('laporan'))return 'Laporan';return '';}
+function workflowStagePercent(rows){if(!rows.length)return 0;return Math.max(...rows.map(w=>w.status==='Selesai'?100:Math.max(0,Math.min(100,Number(w.progress)||0))));}
+function workflowProgressRows(){const groups=new Map();(db.workflow||[]).forEach(w=>{const batch=String(w.batch||'Tanpa Batch');if(!groups.has(batch))groups.set(batch,{batch,product:w.product||'—',rows:[]});groups.get(batch).rows.push(w)});return [...groups.values()].map(g=>{const stages=workflowWeights.map(([name,weight])=>{const matching=g.rows.filter(w=>workflowStageKey(w.stage)===name);const percent=workflowStagePercent(matching);return {name,weight,percent,contribution:percent*weight/100}});const progress=Math.round(stages.reduce((sum,x)=>sum+x.contribution,0));return {...g,stages,progress}});}
+function weightedWorkflowAverage(){const rows=workflowProgressRows();return rows.length?Math.round(rows.reduce((sum,r)=>sum+r.progress,0)/rows.length):0;}
+function workflowProgressPanel(){const rows=workflowProgressRows();if(!rows.length)return '<div class="empty">Belum ada data alur stabilitas. Tambahkan batch dan tahapannya untuk menghitung progress.</div>';return rows.map(r=>`<div style="padding:15px 18px;border-bottom:1px solid #edf1f6"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div><b>${esc(r.product)}</b><div class="hint">Batch: ${esc(r.batch)}</div></div><strong>${r.progress}%</strong></div><div style="margin:10px 0">${pct(r.progress)}</div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px">${r.stages.map(x=>`<div style="background:#f7f9fc;border:1px solid #e8edf4;border-radius:7px;padding:8px"><div style="font-size:10px;font-weight:700">${x.name} · ${x.weight}%</div><div class="hint">Selesai ${x.percent}% · Kontribusi ${x.contribution.toFixed(1)}%</div></div>`).join('')}</div></div>`).join('');}
+function workflowVisual(){let steps=['Persiapan Protokol','Penyimpanan','Penarikan Sampel','Pengujian Sampel','Evaluasi','Laporan'];return `<div class="flow">${steps.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><strong>${s}</strong><small>Bobot ${workflowWeights[i][1]}% · ${db.workflow.filter(w=>workflowStageKey(w.stage)===s).length} batch</small></div>${i<steps.length-1?'<div class="arrow">›</div>':''}`).join('')}</div>`}function today(){return new Date().toISOString().slice(0,10)}function statuses(k){let f=defs[k]?.fields.find(x=>x[0]==='status');return f?f[3]:[]}function go(p){page=p;if(p==='schedule')schedulePage=1;render()}document.getElementById('nav').onclick=e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)};
+document.addEventListener('keydown',e=>{const summary=e.target.closest('.product-details>summary');if(summary&&(e.key==='Enter'||e.key===' ')){e.preventDefault();summary.parentElement.open=!summary.parentElement.open}});
+function addMonthsISO(date,months){if(!date)return '';const [y,m,d]=date.split('-').map(Number);const first=new Date(y,m-1+months,1,12);const last=new Date(first.getFullYear(),first.getMonth()+1,0,12).getDate();first.setDate(Math.min(d,last));return first.getFullYear()+'-'+String(first.getMonth()+1).padStart(2,'0')+'-'+String(first.getDate()).padStart(2,'0')}
+function shiftToWorkdayISO(date){if(!date)return '';const d=new Date(date+'T12:00:00');const day=d.getDay();if(day===6)d.setDate(d.getDate()+2);else if(day===0)d.setDate(d.getDate()+1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function formatDateID(date){if(!date)return '—';const m=String(date).match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return esc(date);return `${m[3]}-${m[2]}-${m[1]}`}
+function generatedPointDate(start,point){const m=Number((String(point||'').match(/T(\d+)/i)||[])[1]||0);const raw=addMonthsISO(start,m);return m===0?raw:shiftToWorkdayISO(raw)}
+const stabilityPoints=[0,3,6,9,12,18,24,36,48,60];
+// Sinkronkan jadwal otomatis lama ke hari kerja (Senin–Jumat), tanpa mengubah tanggal mulai/T0.
+let scheduleDatesMigrated=false;(db.schedule||[]).forEach(r=>{if(r.studyStart&&r.point){const expected=generatedPointDate(r.studyStart,r.point);if(expected&&r.pullDate!==expected){r.pullDate=expected;r.date=expected;scheduleDatesMigrated=true}}});if(scheduleDatesMigrated)save();
+function schedulePreview(){const date=document.getElementById('scheduleT0')?.value,end=Number(document.getElementById('scheduleEnd')?.value||24),box=document.getElementById('scheduleAutoPreview');if(!box)return;if(!date){box.innerHTML='<span class="hint">Masukkan tanggal T0 untuk melihat jadwal otomatis.</span>';return}box.innerHTML='<div class="auto-preview-grid">'+stabilityPoints.filter(m=>m<=end).flatMap(m=>{const d=m===0?addMonthsISO(date,m):shiftToWorkdayISO(addMonthsISO(date,m));return (m===3||m===6)?['Realtime','Accelerated'].map(c=>`<div class="auto-point"><b>T${m} · ${c}</b><span>${d}</span></div>`):[`<div class="auto-point"><b>T${m}</b><span>${d}</span></div>`]}).join('')+'</div>'}
+function openForm(key,id=null){
+ editKey=key;editId=id;let def=defs[key],row=id?db[key].find(x=>x.id===id):{};
+ if(key==='agenda'&&!id&&agendaPrefillDate)row={...row,due:agendaPrefillDate};
+ document.getElementById('modalTitle').textContent=(id?'Edit / Update ':'Tambah ')+def.title;
+ if(key==='schedule'&&!id){
+  const optional=def.fields.filter(([n])=>!['product','point','date','completedAt','chamberDate','pullDate','status','progress'].includes(n));
+  document.getElementById('formgrid').innerHTML=
+   `<div class="field"><label>Nama Produk *</label><input name="product" id="scheduleProduct" required placeholder="Masukkan nama produk"></div>
+    <div class="field"><label>Tanggal T0 *</label><input name="date" id="scheduleT0" type="date" required></div>
+    <div class="field"><label>Akhir Pengujian</label><select name="endPoint" id="scheduleEnd"><option value="24">T24 (2 tahun)</option><option value="36">T36 (3 tahun)</option><option value="48">T48 (4 tahun)</option><option value="60" selected>T60 (5 tahun)</option></select></div>
+    ${optional.map(([name,label,type,opts])=>`<div class="field ${type==='textarea'?'full':''}"><label>${label}</label>${type==='select'?`<select name="${name}">${opts.map(o=>`<option>${o}</option>`).join('')}</select>`:type==='teamselect'?`<select name="${name}">${teamSelectOptions('')}</select>`:type==='textarea'?`<textarea name="${name}"></textarea>`:`<input name="${name}" type="${type}" value="">`}</div>`).join('')}
+    <div class="field full"><label>Jadwal Pengujian yang Akan Dibuat Otomatis</label><div id="scheduleAutoPreview" class="auto-preview"><span class="hint">Masukkan tanggal T0 untuk melihat jadwal otomatis.</span></div><small class="hint">T0 dan T9 sampai akhir: Realtime. T3 dan T6: Realtime serta Accelerated.</small></div>`;
+  document.getElementById('scheduleT0').addEventListener('change',schedulePreview);
+  document.getElementById('scheduleEnd').addEventListener('change',schedulePreview);
+ }else{
+  document.getElementById('formgrid').innerHTML=def.fields.map(([name,label,type,opts])=>`<div class="field ${type==='textarea'?'full':''}"><label>${label}</label>${type==='select'?`<select name="${name}">${opts.map(o=>`<option ${row[name]===o?'selected':''}>${o}</option>`).join('')}</select>`:type==='teamselect'?`<select name="${name}">${teamSelectOptions(row[name])}</select>`:type==='textarea'?`<textarea name="${name}">${esc(row[name]||'')}</textarea>`:`<input name="${name}" type="${type}" value="${esc(row[name]??(type==='number'?0:''))}" ${type==='number'?'min="0" max="100"':''}>`}</div>`).join('');
+ }
+ document.getElementById('modalbg').style.display='flex';if(key==='agenda'&&!id)agendaPrefillDate='';
+}
+function closeModal(){document.getElementById('modalbg').style.display='none'}document.getElementById('form').onsubmit=e=>{
+ e.preventDefault();let vals=Object.fromEntries(new FormData(e.target));
+ if(['schedule','agenda','workflow'].includes(editKey)&&vals.progress!=='')vals.progress=Math.max(0,Math.min(100,+vals.progress));
+ if(editKey==='scheduleGroup'){
+  const rows=productGroupForId(editId),ids=new Set(rows.map(x=>x.id));
+  db.schedule=db.schedule.map(x=>ids.has(x.id)?{...x,...vals,studyStart:vals.studyStart||x.studyStart||rows.find(r=>/^T0\b/i.test(r.point||''))?.date||x.date}:x);
+  save();closeModal();renderSchedule();return;
+ }
+ if(editKey==='schedule'&&!editId){
+  const end=Number(vals.endPoint||60),baseDate=vals.date;
+  if(!vals.product?.trim()||!baseDate){alert('Nama produk dan tanggal T0 wajib diisi.');return}
+  const extras={...vals};delete extras.endPoint;delete extras.date;delete extras.product;
+  const generated=[];stabilityPoints.filter(m=>m<=end).forEach(m=>{const rawPull=addMonthsISO(baseDate,m),pull=m===0?rawPull:shiftToWorkdayISO(rawPull),point=m===0?'T0':`T${m}`,conditions=(m===3||m===6)?['Realtime','Accelerated']:['Realtime'];conditions.forEach((condition,j)=>generated.push({id:Date.now()+generated.length+1,product:vals.product.trim(),...extras,condition,point,date:pull,chamberDate:baseDate,pullDate:pull,status:'Terjadwal',progress:0,studyStart:baseDate,endPoint:end}))});
+  db.schedule.push(...generated);save();closeModal();render();alert(`${generated.length} jadwal berhasil dibuat otomatis dari T0 sampai T${end}. T3 dan T6 masing-masing memiliki jadwal Realtime dan Accelerated; T0 serta T9 sampai akhir menggunakan Realtime.`);return;
+ }
+ if(editKey==='schedule'&&vals.status==='Selesai'&&!vals.completedAt)vals.completedAt=today();
+ if(editKey==='reports'&&!vals.targetDate){let completed=db.schedule.find(s=>s.batch===vals.batch&&(s.status==='Selesai'||s.completedAt));if(completed)vals.targetDate=addDaysISO(completed.completedAt||completed.date,14)}
+ if(editId)db[editKey]=db[editKey].map(x=>x.id===editId?{...x,...vals}:x);else db[editKey].push({id:Date.now(),...vals});if(editKey==='agenda'){const savedAgenda=db.agenda.find(x=>x.id===editId)||db.agenda[db.agenda.length-1];syncAgendaToWorkflow(savedAgenda)}save();closeModal();render()
+};async function del(k,id){if(await showThemeConfirm('Hapus item ini?')){db[k]=db[k].filter(x=>x.id!==id);if(k==='agenda')db.workflow=(db.workflow||[]).filter(w=>String(w.sourceAgendaId||'')!==String(id));save();render()}}
+function filterRows(k){let q=(document.getElementById('search')?.value||'').toLowerCase(),s=document.getElementById('statusFilter')?.value||'',rows=db[k].filter(r=>Object.values(r).some(v=>String(v).toLowerCase().includes(q))&&(!s||(s==='__late'?reportLate(r):r.status===s)));document.getElementById('tableArea').innerHTML=k==='reports'?reportsTable(rows):table(k,rows)}function csv(k){let rows=db[k];if(!rows.length){alert('Tidak ada data untuk diekspor');return}let keys=Object.keys(rows[0]),str=[keys.join(','),...rows.map(r=>keys.map(x=>'"'+String(r[x]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n'),blob=new Blob(['\ufeff'+str],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='stabilitas_'+k+'.csv';a.click();URL.revokeObjectURL(a.href)}function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup_stabitrack.json';a.click();URL.revokeObjectURL(a.href)}syncAllAgendaToWorkflow();save();applyBrand();applyFeatureVisibility();render();
+</script>
+<style>
+/* Compact monthly calendar with selected-date agenda directly below */
+.agenda-layout{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+.calendar-panel{width:100%;max-width:470px;padding-bottom:8px}
+.calendar-head{padding:10px 12px;gap:6px}
+.calendar-head h3{font-size:15px;flex:1}
+.calendar-head .btn{padding:7px 9px;font-size:11px;white-space:nowrap}
+.calendar-weekdays,.calendar-grid{padding:0 9px}
+.calendar-weekdays div{padding:8px 0 6px;font-size:10px}
+.calendar-day{min-height:43px;padding:5px 6px;gap:2px;align-items:center;text-align:center}
+.day-number{font-size:11px}
+.calendar-day.today .day-number{width:21px;height:21px}
+.day-count{font-size:9px;line-height:1}
+.day-dots{gap:3px;justify-content:center}
+.day-dots i{width:5px;height:5px}
+.calendar-legend{padding:9px 12px 0;gap:11px;font-size:10px}
+.agenda-detail{width:100%}
+.agenda-detail .ph{flex-wrap:wrap}
+.agenda-task-list{max-height:none}
+@media(max-width:560px){.calendar-panel{max-width:100%}.calendar-head{flex-wrap:wrap}.calendar-head h3{min-width:110px}}
+</style>
+
+<style id="soft-theme">
+/* Soft, calm visual refresh — functionality and stored data remain unchanged */
+:root{
+  --navy:#344b58;
+  --blue:#7898a5;
+  --cyan:#edf4f2;
+  --bg:#f5f6f2;
+  --ink:#34434a;
+  --muted:#849096;
+  --line:#e5eae6;
+  --white:#fffefa;
+  --green:#6f9b83;
+  --amber:#c49b62;
+  --red:#c47d79;
+}
+body{
+  background:linear-gradient(135deg,#f6f7f3 0%,#f1f5f2 55%,#f7f3ef 100%);
+  color:var(--ink);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+}
+.side{
+  background:linear-gradient(180deg,#405b64 0%,#354d58 100%);
+  padding:26px 16px;
+}
+.logo{letter-spacing:-.6px}
+.logo em{color:#c3ddd2}
+.tagline{color:#d0dfda;letter-spacing:1.15px}
+.nav{gap:7px}
+.nav button{
+  color:#e0e9e5;
+  border-radius:12px;
+  padding:12px 13px;
+  transition:background .2s ease,transform .2s ease;
+}
+.nav button.active,.nav button:hover{
+  background:rgba(224,240,233,.17);
+  color:#fff;
+  box-shadow:inset 3px 0 0 #b7d5c8;
+}
+.nav button:hover{transform:translateX(2px)}
+.sidefoot{color:#c0d0ca}
+.top{
+  background:rgba(255,254,250,.92);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(10px);
+}
+.top h1{font-weight:650;letter-spacing:-.35px}
+.wrap{padding-top:30px}
+.heading h2{font-size:24px;letter-spacing:-.55px;color:#3c5158}
+.heading p{line-height:1.6}
+.metric,.panel{
+  background:rgba(255,254,250,.96);
+  border:1px solid #e7ece7;
+  border-radius:16px;
+  box-shadow:0 5px 18px rgba(65,86,78,.045);
+}
+.metric{
+  padding:19px;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.metric:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(65,86,78,.08)}
+.metric label{color:#82908d;font-weight:600}
+.metric strong{color:#405860;font-weight:700;letter-spacing:-.6px}
+.ph{border-bottom:1px solid #edf0eb;padding:17px 20px}
+.ph h3{color:#43575d;font-weight:650}
+th{background:#f5f7f3;color:#82908d}
+th,td{border-bottom-color:#edf0ec}
+tbody tr:hover{background:#f8faf7}
+.btn{
+  border-color:#dfe7e1;
+  background:#fffefa;
+  color:#52666b;
+  border-radius:10px;
+  padding:9px 14px;
+  transition:all .18s ease;
+}
+.btn:hover{background:#f1f6f2;border-color:#cbdad0;filter:none}
+.btn.primary{
+  background:#789b91;
+  border-color:#789b91;
+  color:white;
+  box-shadow:0 3px 8px rgba(91,133,119,.15);
+}
+.btn.primary:hover{background:#688d82;border-color:#688d82}
+.btn.danger{color:#b77975}
+input,select,textarea{
+  border-color:#dfe7e1;
+  background:#fffefa;
+  border-radius:9px;
+  color:#405258;
+  outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#9bb9ad;
+  box-shadow:0 0 0 3px rgba(155,185,173,.17);
+}
+.pill{background:#eef1ed;color:#687873;border-radius:20px}
+.pill.ok{background:#e7f2e9;color:#5c896d}
+.pill.warn{background:#f8f0df;color:#a47c3f}
+.pill.bad{background:#f8e9e7;color:#b36e69}
+.pill.info{background:#e8f0f1;color:#648591}
+.bar{background:#edf1ed}
+.bar i,.perf-bar i{background:#8bad9d}
+.schedule-metrics .metric{
+  border:1px solid #e5ebe5;
+  box-shadow:0 5px 18px rgba(65,86,78,.045);
+}
+.schedule-metrics .metric strong{color:#49666b}
+.blue-metric{background:#edf3f2}
+.amber-metric{background:#f8f2e7}
+.red-metric{background:#f8eeec}
+.green-metric{background:#edf4eb}
+.schedule-table th{background:#edf3f1;color:#587078}
+.condition-chip{background:#edf2ee;color:#64766f;border-radius:7px}
+.schedule-panel{box-shadow:0 5px 18px rgba(65,86,78,.05)}
+.perf-card,.step,.agenda-task,.feature-option{
+  background:#fbfcf8;
+  border-color:#e6ece6;
+  border-radius:13px;
+}
+.perf-count strong{color:#54766c}
+.perf-bar{background:#edf1ed}
+.calendar-day{border-color:#edf0eb;background:#fffefa}
+.calendar-day:hover{background:#f3f7f3}
+.calendar-day.selected{background:#edf4f0;border:2px solid #8eafa0}
+.calendar-day.today .day-number,.step .n{background:#789b91;color:#fff}
+.day-count{color:#718c80}
+.dot-active{background:#8ba99a}
+.dot-default{background:#c9a66f}
+.dot-done{background:#83a98c}
+.modalbg{background:rgba(47,67,68,.38);backdrop-filter:blur(4px)}
+.modal{
+  background:#fffefa;
+  border:1px solid #e8ede7;
+  border-radius:18px;
+  box-shadow:0 18px 60px rgba(44,65,62,.18);
+}
+.modal h2{color:#40575d}
+.field label,.settings-form label{color:#667a78}
+.empty{color:#8a9691}
+.deadline-warning{background:#f8eeec;color:#b36e69;border-color:#efd8d5}
+.deadline-ok{background:#edf4ed;color:#668a70}
+@media(max-width:650px){
+  .side{background:linear-gradient(180deg,#405b64 0%,#354d58 100%)}
+  .nav button.active,.nav button:hover{background:rgba(224,240,233,.17)}
+  .wrap{padding-top:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+
+
+<script id="app-theme-switcher">
+const appThemes={
+ blueprint:{bg:'#f4f5fb',ink:'#202a43',navy:'#243b70',accent:'#6e8ed8',accentDark:'#5476c4',soft:'#e8ebf8',line:'#dfe3f1',muted:'#77819a',panel:'#ffffff',secondary:'#d9def2',highlight:'#a9b8eb'},
+ sagewater:{bg:'#f3f7f1',ink:'#29433f',navy:'#174c49',accent:'#78a99f',accentDark:'#568e84',soft:'#e5f0e9',line:'#d8e7df',muted:'#788e86',panel:'#fffef9',secondary:'#dcebe0',highlight:'#a8c8b8'},
+ monochrome:{bg:'#f2f3f3',ink:'#292d31',navy:'#25282c',accent:'#85898d',accentDark:'#62676c',soft:'#e9eaeb',line:'#dedfe0',muted:'#777d82',panel:'#ffffff',secondary:'#d8dadd',highlight:'#b8bdc1'},
+ berry:{bg:'#fbf3f2',ink:'#493344',navy:'#653052',accent:'#d47eae',accentDark:'#b95e91',soft:'#f7e8ef',line:'#eedde6',muted:'#947c8a',panel:'#fffdfa',secondary:'#f2a99f',highlight:'#f8d6cb'},
+ tropical:{bg:'#f2f8f6',ink:'#25464b',navy:'#086274',accent:'#55aeb1',accentDark:'#348e96',soft:'#e4f2ef',line:'#d8e9e5',muted:'#718f90',panel:'#fffef9',secondary:'#f1c96f',highlight:'#cce6df'},
+ sunset:{bg:'#fbf5ee',ink:'#503a30',navy:'#78452f',accent:'#e2763e',accentDark:'#c85d2d',soft:'#f8eadc',line:'#efdfd0',muted:'#927d70',panel:'#fffdf9',secondary:'#f1bd85',highlight:'#f5dfc6'},
+ coastal:{bg:'#f5f6fa',ink:'#26374d',navy:'#17436c',accent:'#4f7fe0',accentDark:'#3564c4',soft:'#e9eefb',line:'#dfe5f2',muted:'#7c879c',panel:'#fffdfb',secondary:'#f18b78',highlight:'#f9e8e7'},
+ navyelectric:{bg:'#edf2fb',ink:'#17243d',navy:'#101f3d',accent:'#2563eb',accentDark:'#174ac0',soft:'#e3ebfb',line:'#d5deef',muted:'#687891',panel:'#ffffff',secondary:'#ffffff',highlight:'#b9cdfa'},
+ charcoallime:{bg:'#f1f3f1',ink:'#292d32',navy:'#292d32',accent:'#9bc936',accentDark:'#789f22',soft:'#e8eddf',line:'#d9ded8',muted:'#747c78',panel:'#fbfcfa',secondary:'#b7e34b',highlight:'#d9dde0'},
+ emeraldmint:{bg:'#eff7f1',ink:'#21483b',navy:'#086b50',accent:'#58b88e',accentDark:'#328d68',soft:'#e1f1e7',line:'#d1e5d8',muted:'#718d7e',panel:'#fffdf5',secondary:'#8fd8b8',highlight:'#f4efdc'},
+ burgundyblush:{bg:'#faf1f1',ink:'#4b2b35',navy:'#70283b',accent:'#d8899a',accentDark:'#b9657a',soft:'#f5e5e7',line:'#ead8dc',muted:'#927780',panel:'#fffaf3',secondary:'#e9aeb8',highlight:'#f5eee4'},
+ tealcoral:{bg:'#f3f6f2',ink:'#24494a',navy:'#126b70',accent:'#ed8274',accentDark:'#d76558',soft:'#e4efeb',line:'#d9e4df',muted:'#718987',panel:'#fffaf1',secondary:'#ddc7a1',highlight:'#f8e5dc'},
+ plumlavender:{bg:'#f5f2f8',ink:'#40334b',navy:'#56345f',accent:'#9c83c4',accentDark:'#795ca5',soft:'#eee8f5',line:'#e1d9eb',muted:'#82768e',panel:'#fcfbfd',secondary:'#b9a4d8',highlight:'#f4f0f7'},
+ terracotta:{bg:'#faf4e9',ink:'#543a2e',navy:'#a64f37',accent:'#c9952b',accentDark:'#a87919',soft:'#f4e8d4',line:'#eadbc3',muted:'#927d68',panel:'#fffaf0',secondary:'#d6a62e',highlight:'#f1e4c8'},
+ midnightlab:{bg:'#eef2f7',ink:'#17263b',navy:'#101827',accent:'#18b6a4',accentDark:'#0d9386',soft:'#e0f2ef',line:'#d5dee9',muted:'#64748b',panel:'#ffffff',secondary:'#f5b84b',highlight:'#d8ece8'},
+ arcticclean:{bg:'#edf4f9',ink:'#16324f',navy:'#16324f',accent:'#1677b8',accentDark:'#105d91',soft:'#e2eef7',line:'#d4e1eb',muted:'#526a80',panel:'#ffffff',secondary:'#35afa0',highlight:'#d7e9f5'},
+ emeraldlab:{bg:'#edf5f0',ink:'#173d33',navy:'#102b27',accent:'#65d6a5',accentDark:'#36ae7e',soft:'#dff1e8',line:'#d0e4d9',muted:'#607d70',panel:'#ffffff',secondary:'#d6b66b',highlight:'#d6eee2'},
+ royalviolet:{bg:'#f2eff8',ink:'#302744',navy:'#211b38',accent:'#9d82df',accentDark:'#795fc0',soft:'#ebe5f7',line:'#dfd7ed',muted:'#756a89',panel:'#ffffff',secondary:'#f0b9d2',highlight:'#e6dcf4'},
+ sandstone:{bg:'#f5efe5',ink:'#493728',navy:'#493728',accent:'#a66b37',accentDark:'#835128',soft:'#eee2d1',line:'#e5d8c6',muted:'#76614e',panel:'#fffdf8',secondary:'#71816b',highlight:'#e9dcc8'},
+ rosequartz:{bg:'#fff1f4',ink:'#49283a',navy:'#49283a',accent:'#c34f78',accentDark:'#a63b63',soft:'#f8e2e9',line:'#eed5df',muted:'#80566b',panel:'#fffdfd',secondary:'#7589a5',highlight:'#f3d7e1'},
+ electricgreen:{bg:'#000000',ink:'#39ff14',navy:'#000000',accent:'#39ff14',accentDark:'#20d900',soft:'#000000',line:'#1b8f0b',muted:'#39ff14',panel:'#000000',secondary:'#39ff14',highlight:'#061a02'},
+ electricblue:{bg:'#000000',ink:'#00e5ff',navy:'#000000',accent:'#00e5ff',accentDark:'#00aeca',soft:'#000000',line:'#007f99',muted:'#00e5ff',panel:'#000000',secondary:'#00e5ff',highlight:'#00151b'},
+ electricviolet:{bg:'#000000',ink:'#c77dff',navy:'#000000',accent:'#c77dff',accentDark:'#9b4dcc',soft:'#000000',line:'#7136a0',muted:'#c77dff',panel:'#000000',secondary:'#c77dff',highlight:'#170824'},
+ electricyellow:{bg:'#000000',ink:'#fff200',navy:'#000000',accent:'#fff200',accentDark:'#d9cc00',soft:'#000000',line:'#9c9300',muted:'#fff200',panel:'#000000',secondary:'#fff200',highlight:'#1a1900'},
+ darkfuturistic:{bg:'#070b16',ink:'#e8f0ff',navy:'#080f20',accent:'#27d9ff',accentDark:'#00aeca',soft:'#111b30',line:'#243653',muted:'#91a4c2',panel:'#0c1424',secondary:'#a78bfa',highlight:'#14253b'}
+};
+function setAppTheme(name){
+ const key=Object.prototype.hasOwnProperty.call(appThemes,name)?name:'blueprint';
+ localStorage.setItem('stabiTrackTheme',key);applyAppTheme();
+ const picker=document.getElementById('themePicker');if(picker)picker.value=key;
+ document.querySelectorAll('.theme-palette').forEach(b=>b.classList.toggle('selected',b.getAttribute('onclick')===`setAppTheme('${key}')`));
+}
+function applyAppTheme(){
+ let name=localStorage.getItem('stabiTrackTheme')||'blueprint';
+ const legacy={sage:'sagewater',lavender:'berry',ocean:'blueprint',peach:'sunset',rose:'berry',mint:'sagewater',butter:'sunset',sky:'blueprint',lilac:'berry',blush:'berry',pistachio:'sagewater',aqua:'tropical',mauve:'berry',vanilla:'sunset',periwinkle:'blueprint'};
+ if(!appThemes[name]){name=legacy[name]||'blueprint';localStorage.setItem('stabiTrackTheme',name)}
+ const t=appThemes[name],root=document.documentElement;
+ [['--bg',t.bg],['--ink',t.ink],['--navy',t.navy],['--blue',t.accent],['--line',t.line],['--muted',t.muted],['--panel',t.panel],['--theme-secondary',t.secondary],['--theme-highlight',t.highlight]].forEach(([k,v])=>root.style.setProperty(k,v));
+ document.body.dataset.theme=name;
+ let style=document.getElementById('active-app-theme');if(!style){style=document.createElement('style');style.id='active-app-theme';document.head.appendChild(style)}
+ style.textContent=`
+ body{background:linear-gradient(135deg,${t.bg} 0%,${t.soft} 58%,${t.panel} 100%)!important;color:${t.ink}!important}
+ .side{background:linear-gradient(180deg,${t.navy} 0%,${t.ink} 100%)!important}
+ .logo em{color:${t.secondary}!important}
+ .nav button.active,.nav button:hover{background:rgba(255,255,255,.16)!important;box-shadow:inset 3px 0 0 ${t.secondary}!important}
+ .btn.primary{background:${t.accent}!important;border-color:${t.accent}!important;color:#fff!important}
+ .btn.primary:hover{background:${t.accentDark}!important;border-color:${t.accentDark}!important}
+ /* Badge persentase performa dan tombol hapus mengikuti palet tema aktif */
+ .perf-head .pill{background:${t.soft}!important;color:${t.navy}!important;border:1px solid ${t.line}!important}
+ .schedule-filters .btn.danger{color:${t.navy}!important;background:${t.soft}!important;border-color:${t.accent}!important}
+ .schedule-filters .btn.danger:hover{color:${t.ink}!important;background:${t.highlight}!important;border-color:${t.accentDark}!important}
+ input[type=checkbox]{accent-color:${t.accent}!important}
+ .feature-option input[type=checkbox]{width:18px;height:18px;flex:0 0 18px;cursor:pointer;accent-color:${t.accent}!important}
+ .feature-option:has(input[type=checkbox]:checked){border-color:${t.accent}66!important;background:${t.soft}!important}
+ .feature-option input[type=checkbox]:focus-visible{outline:3px solid ${t.accent}55;outline-offset:2px}
+ .panel,.metric,.stat-card,.dashboard-card,.modal,.top{background:${t.panel}!important;border-color:${t.line}!important}
+ .top{color:${t.ink}!important}
+ .top h1,.heading h2,.heading h3,.ph h3,.metric label{color:${t.navy}!important}
+ .ph,.panel-header{border-color:${t.line}!important;background:color-mix(in srgb,${t.panel} 94%,${t.soft})!important}
+ th,.schedule-table th{background:${t.soft}!important;color:${t.navy}!important;border-color:${t.line}!important}
+ td{color:${t.ink}!important;border-color:${t.line}!important}
+ tbody tr:hover,.calendar-day:hover{background:${t.soft}!important}
+ input,select,textarea{background:${t.panel}!important;color:${t.ink}!important;border-color:${t.line}!important}
+ .btn:not(.primary){background:${t.panel}!important;color:${t.ink}!important;border-color:${t.line}!important}
+ .step,.agenda-task,.perf-card,.feature-option{background:${t.soft}!important;border-color:${t.line}!important;color:${t.ink}!important}
+ .calendar-day{background:${t.panel}!important;color:${t.ink}!important;border-color:${t.line}!important}
+ .calendar-day.outside{background:${t.soft}!important;color:${t.muted}!important}
+ .calendar-legend,.hint,.ph small,.top small{color:${t.muted}!important}
+ .pill{border:1px solid ${t.line}!important}
+ .modalbg{background:${t.navy}88!important}
+ .metric strong,.schedule-metrics .metric strong,h2,h3{color:${t.navy}}
+ .calendar-day.selected,.condition-chip{background:${t.soft}!important;border-color:${t.accent}!important}
+ .calendar-day.today .day-number,.step .n,.bar i,.perf-bar i{background:${t.accent}!important}
+ .schedule-table th{background:${t.soft}!important;color:${t.navy}!important}
+ input:focus,select:focus,textarea:focus{border-color:${t.accent}!important;box-shadow:0 0 0 3px ${t.accent}22!important}
+ `;
+ if(name==='electricgreen'){style.textContent+=`
+ /* Electric Green: seluruh permukaan hitam dengan teks hijau elektrik */
+ html,body,.app,.main,.wrap,.top,.side,.panel,.metric,.stat-card,.dashboard-card,.modal,.ph,.panel-header,.step,.agenda-task,.perf-card,.feature-option,.calendar-day,.auto-preview,.auto-point,.product-info-grid>div,.settings-form,.theme-settings,.theme-palette,.tablewrap,.schedule-pagination{background:#000000!important;color:#39ff14!important;border-color:#1b8f0b!important}
+ body{background:#000!important;color:#39ff14!important}
+ *{scrollbar-color:#39ff14 #000000}
+ h1,h2,h3,h4,h5,h6,p,span,small,label,strong,b,em,td,th,li,a,.hint,.empty,.top small,.heading p,.ph small,.metric label,.metric strong,.metric small,.field label,.calendar-legend{color:#39ff14!important}
+ input,select,textarea,option,.btn,.theme-palette{background:#000!important;color:#39ff14!important;border-color:#39ff14!important}
+ .btn.primary,.nav button.active,.nav button:hover,.step .n,.bar,.bar i,.perf-bar,.perf-bar i{background:#39ff14!important;color:#000!important;border-color:#39ff14!important}
+ .side{background:#000!important;border-right:1px solid #1b8f0b!important}.nav button{color:#39ff14!important}
+ .panel,.metric,.modal,.top,.step,.perf-card,.feature-option,.calendar-day,.theme-palette{box-shadow:0 0 8px #39ff1420!important}
+ th,.schedule-table th{background:#000!important;color:#39ff14!important;border-color:#39ff14!important}td,th{border-color:#1b8f0b!important}
+ tbody tr:hover,.calendar-day:hover,.calendar-day.selected,.feature-option:has(input:checked){background:#061a02!important}
+ .pill,.ok,.warn,.bad,.info,.condition-chip,.deadline-warning,.deadline-ok{background:#000!important;color:#39ff14!important;border:1px solid #39ff14!important}
+ .btn.danger,.schedule-filters .btn.danger{color:#39ff14!important;background:#000!important;border-color:#39ff14!important}.modalbg{background:#000e!important}
+ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px #39ff1466!important;border-color:#39ff14!important}
+ .theme-palette.selected{border:2px solid #39ff14!important;box-shadow:0 0 0 3px #39ff1444,0 0 14px #39ff1466!important}
+ `}
+ if(['electricblue','electricviolet','electricyellow'].includes(name)){
+ const c=t.accent, edge=t.line, glow=c+'22', hover=t.highlight;
+ style.textContent+=`
+ html,body,.app,.main,.wrap,.top,.side,.panel,.metric,.stat-card,.dashboard-card,.modal,.ph,.panel-header,.step,.agenda-task,.perf-card,.feature-option,.calendar-day,.auto-preview,.auto-point,.product-info-grid>div,.settings-form,.theme-settings,.theme-palette,.tablewrap,.schedule-pagination{background:#000!important;color:${c}!important;border-color:${edge}!important}
+ body{background:#000!important;color:${c}!important} *{scrollbar-color:${c} #000}
+ h1,h2,h3,h4,h5,h6,p,span,small,label,strong,b,em,td,th,li,a,.hint,.empty,.top small,.heading p,.ph small,.metric label,.metric strong,.metric small,.field label,.calendar-legend{color:${c}!important}
+ input,select,textarea,option,.btn,.theme-palette{background:#000!important;color:${c}!important;border-color:${c}!important}
+ .btn.primary,.nav button.active,.nav button:hover,.step .n,.bar,.bar i,.perf-bar,.perf-bar i{background:${c}!important;color:#000!important;border-color:${c}!important}
+ .side{background:#000!important;border-right:1px solid ${edge}!important}.nav button{color:${c}!important}
+ .panel,.metric,.modal,.top,.step,.perf-card,.feature-option,.calendar-day,.theme-palette{box-shadow:0 0 8px ${glow}!important}
+ th,.schedule-table th{background:#000!important;color:${c}!important;border-color:${edge}!important}td,th{border-color:${edge}!important}
+ tbody tr:hover,.calendar-day:hover,.calendar-day.selected,.feature-option:has(input:checked){background:${hover}!important}
+ .pill,.ok,.warn,.bad,.info,.condition-chip,.deadline-warning,.deadline-ok{background:#000!important;color:${c}!important;border:1px solid ${c}!important}
+ .btn.danger,.schedule-filters .btn.danger{color:${c}!important;background:#000!important;border-color:${c}!important}.modalbg{background:#000e!important}
+ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px ${c}66!important;border-color:${c}!important}
+ .theme-palette.selected{border:2px solid ${c}!important;box-shadow:0 0 0 3px ${glow},0 0 14px ${glow}!important}
+ `;
+ }
+ if(name==='darkfuturistic'){
+ style.textContent+=`
+ /* DARK FUTURISTIC — layered midnight surfaces, cyan actions, violet details, gold alerts */
+ :root{color-scheme:dark}
+ html,body,.app,.main,.wrap{background:#070b16!important;color:#e8f0ff!important}
+ body{background:radial-gradient(ellipse at 82% 0%,#172342 0%,#0a1120 38%,#070b16 78%) fixed!important}
+ .side{background:linear-gradient(180deg,#0c1730 0%,#080e1d 58%,#070b16 100%)!important;border-right:1px solid #203653!important;box-shadow:8px 0 28px #0008!important}
+ .logo{color:#f3f7ff!important;text-shadow:0 0 18px #27d9ff44!important}
+ .tagline{color:#8fa8c9!important;letter-spacing:1.4px!important}
+ .nav button{color:#b7c7df!important;border:1px solid transparent!important;border-radius:10px!important;transition:.2s ease!important}
+ .nav button.active{background:linear-gradient(100deg,#12344a,#182344)!important;color:#5ce7ff!important;border:1px solid #23718a!important;box-shadow:inset 3px 0 #27d9ff,0 0 18px #27d9ff18!important}
+ .nav button:hover{background:#14233a!important;color:#d9f8ff!important;border-color:#294767!important}
+ .top,.panel,.metric,.stat-card,.dashboard-card,.modal,.step,.agenda-task,.perf-card,.feature-option,.calendar-day,.auto-preview,.auto-point,.product-info-grid>div,.settings-form,.theme-settings,.tablewrap,.schedule-pagination{background:linear-gradient(145deg,#101b30 0%,#0b1425 100%)!important;color:#e8f0ff!important;border:1px solid #263b59!important;box-shadow:0 8px 24px #0004,inset 0 1px #ffffff08!important}
+ .top{border-radius:14px!important;backdrop-filter:blur(12px)!important}
+ .top h1,.heading h2,.heading h3,.ph h3,h1,h2,h3,h4{color:#f1f6ff!important}
+ .top small,.heading p,.hint,.ph small,.sidefoot,.calendar-legend{color:#91a4c2!important}
+ .ph,.panel-header{background:linear-gradient(90deg,#14233b,#101a2e)!important;border-color:#263b59!important}
+ th,.schedule-table th{background:#14233b!important;color:#65e6ff!important;border-color:#29435f!important}
+ td{color:#dbe7f8!important;border-color:#20324d!important}
+ tbody tr:nth-child(even){background:#0d1729!important}
+ tbody tr:hover,.calendar-day:hover{background:#172943!important}
+ input,select,textarea,option{background:#081222!important;color:#edf5ff!important;border:1px solid #2b4565!important;border-radius:8px!important}
+ input:focus,select:focus,textarea:focus{border-color:#27d9ff!important;box-shadow:0 0 0 3px #27d9ff22,0 0 16px #27d9ff18!important}
+ .btn:not(.primary){background:#111f35!important;color:#cfe0f7!important;border:1px solid #2d4564!important}
+ .btn.primary{background:linear-gradient(100deg,#16b9df,#397de8)!important;color:#04101d!important;border:1px solid #56e4ff!important;box-shadow:0 0 18px #27d9ff35!important;font-weight:800!important}
+ .btn.primary:hover{filter:brightness(1.12)!important;box-shadow:0 0 24px #27d9ff55!important}
+ .step,.agenda-task,.perf-card,.feature-option{background:linear-gradient(135deg,#14233b,#0d1729)!important;color:#e8f0ff!important}
+ .feature-option:has(input:checked){border-color:#27d9ff!important;background:#10283a!important;box-shadow:0 0 14px #27d9ff18!important}
+ input[type=checkbox]{accent-color:#27d9ff!important}
+ .pill,.condition-chip{background:#14233b!important;color:#b8c9ff!important;border:1px solid #46517d!important}
+ .ok,.deadline-ok{background:#102b2b!important;color:#63e6c2!important;border-color:#267c70!important}
+ .warn,.deadline-warning{background:#302717!important;color:#ffd166!important;border-color:#8d6b2b!important}
+ .bad,.btn.danger{background:#321d2b!important;color:#ff9bb5!important;border-color:#8c3e61!important}
+ .info{background:#102b3b!important;color:#65e6ff!important;border-color:#24718a!important}
+ .metric strong,.schedule-metrics .metric strong{color:#67e6ff!important;text-shadow:0 0 14px #27d9ff22!important}
+ .metric label{color:#a9bad4!important}
+ .bar,.bar i,.perf-bar,.perf-bar i{background:linear-gradient(90deg,#22c7ec,#9a83ff)!important}
+ .calendar-day{background:#0c1729!important;color:#dce8f8!important}
+ .calendar-day.selected{background:#12334a!important;border-color:#27d9ff!important;box-shadow:inset 0 0 0 1px #27d9ff!important}
+ .calendar-day.today .day-number{background:#27d9ff!important;color:#06111d!important}
+ .modalbg{background:#020611cc!important;backdrop-filter:blur(5px)!important}
+ .theme-palette.theme-futuristic{border-color:#27d9ff!important;box-shadow:0 0 16px #27d9ff20!important}
+ .theme-palette.theme-futuristic b{color:#e8f0ff!important}
+ .theme-palette.selected{border:2px solid #27d9ff!important;box-shadow:0 0 0 3px #27d9ff25,0 0 22px #27d9ff35!important}
+ /* Satu bahasa visual Evolution untuk SEMUA halaman, bukan dashboard saja. */
+ #content .heading{padding:19px 21px;margin:0 0 17px;border:1px solid #263b59;border-radius:15px;background:linear-gradient(112deg,#111e34 0%,#0b1425 72%,#111b31 100%);box-shadow:0 9px 26px #0005,inset 0 1px #ffffff0a}
+ #content .heading h2{color:#f1f6ff!important;text-shadow:0 0 18px #27d9ff18}
+ #content .heading p{color:#91a4c2!important}
+ #content .panel,#content .metric,#content .evo-card,#content .schedule-panel,#content .help-card,#content .perf-card,#content .step,#content .agenda-task,#content .feature-option,#content .auto-preview,#content .auto-point,#content .product-info-grid>div,#content .product-detail-content,#content .schedule-column-menu,#content .settings-form,#content .theme-settings{background:linear-gradient(145deg,#101b30 0%,#0b1425 100%)!important;color:#e8f0ff!important;border:1px solid #263b59!important;border-radius:13px;box-shadow:0 8px 24px #0004,inset 0 1px #ffffff08!important}
+ #content .ph,#content .evo-card-head{background:linear-gradient(90deg,#14233b,#101a2e)!important;border-color:#263b59!important}
+ #content .ph h3,#content .evo-card-head strong,#content .product-detail-content h4{color:#eaf4ff!important}
+ #content .ph small,#content .evo-card-head small,#content .product-info-grid small{color:#91a4c2!important}
+ #content .tablewrap{background:#0b1425!important;border:1px solid #263b59!important;border-radius:11px}
+ #content table{background:transparent!important}
+ #content th{background:#14233b!important;color:#65e6ff!important;border-color:#29435f!important}
+ #content td{background:transparent!important;color:#dbe7f8!important;border-color:#20324d!important}
+ #content tbody tr:nth-child(even){background:#0d1729!important}
+ #content tbody tr:hover{background:#172943!important}
+ #content .product-details summary,#content .product-details summary strong{color:#65e6ff!important}
+ #content .product-info-grid b,#content .product-info-grid small{color:#dbe7f8!important}
+ #content .field label,#content .settings-form label,#content .feature-option span{color:#c5d5ea!important}
+ #content .empty{color:#91a4c2!important}
+ #content .schedule-pagination{background:linear-gradient(145deg,#101b30,#0b1425)!important;color:#91a4c2!important;border-color:#263b59!important}
+ #content .evo-date,#content .evo-alert,#content .evo-mini{background:#0a1425!important;border-color:#29435f!important}
+ #content .evo-cal-name,#content .evo-analytic-top b{color:#e8f0ff!important}
+ #content .evo-cal-meta,#content .evo-analytic-top span{color:#91a4c2!important}
+ #content .hint{color:#91a4c2!important}
+ #content .btn:not(.primary){background:#111f35!important;color:#cfe0f7!important;border:1px solid #2d4564!important}
+ #content .btn.danger{background:#321d2b!important;color:#ff9bb5!important;border-color:#8c3e61!important}
+ #content .pill,#content .condition-chip{background:#14233b!important;color:#b8c9ff!important;border-color:#46517d!important}
+ #content .ok{background:#102b2b!important;color:#63e6c2!important;border-color:#267c70!important}
+ #content .warn{background:#302717!important;color:#ffd166!important;border-color:#8d6b2b!important}
+ #content .bad{background:#321d2b!important;color:#ff9bb5!important;border-color:#8c3e61!important}
+ #content .info{background:#102b3b!important;color:#65e6ff!important;border-color:#24718a!important}
+ #content .bar{background:#1a2940!important}#content .bar i{background:linear-gradient(90deg,#22c7ec,#9a83ff)!important}
+ #content details[open]>.product-detail-content{border-top:1px solid #263b59}
+ #content .calendar-day{background:#0c1729!important;color:#dce8f8!important;border-color:#263b59!important}
+ #content .calendar-day.selected{background:#12334a!important;border-color:#27d9ff!important}
+ #content .feature-option:has(input:checked){background:#10283a!important;border-color:#27d9ff!important}
+ .modal{background:linear-gradient(145deg,#101b30,#0b1425)!important;color:#e8f0ff!important;border-color:#263b59!important}
+ .modal h2{color:#f1f6ff!important}.field label{color:#c5d5ea!important}
+ *{scrollbar-color:#287d9b #091322}
+ `;
+ }
+ const picker=document.getElementById('themePicker');if(picker)picker.value=name;
+ document.querySelectorAll('.theme-palette').forEach(b=>b.classList.toggle('selected',b.getAttribute('onclick')===`setAppTheme('${name}')`));
+}
+applyAppTheme();
+</script>
+<style id="theme-picker-styles">
+.theme-settings{display:grid;gap:10px;padding:18px;max-width:480px}
+.theme-settings label{font-size:12px;font-weight:700;color:#667a78}
+.theme-settings select{width:100%;max-width:380px}
+.theme-swatches{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:4px 0}
+.theme-swatch{width:35px;height:35px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #d8dfda;cursor:pointer}
+.theme-swatch:hover{transform:scale(1.1)}
+.sage-swatch{background:linear-gradient(135deg,#405b64 50%,#789b91 50%)}
+.lavender-swatch{background:linear-gradient(135deg,#62566f 50%,#9a88b5 50%)}
+.ocean-swatch{background:linear-gradient(135deg,#3f6170 50%,#6d9eae 50%)}
+.peach-swatch{background:linear-gradient(135deg,#765e50 50%,#d29a78 50%)}
+.rose-swatch{background:linear-gradient(135deg,#765966 50%,#bd899d 50%)}
+.mint-swatch{background:linear-gradient(135deg,#527568 50%,#8db9a6 50%)}
+.butter-swatch{background:linear-gradient(135deg,#786d4c 50%,#c9b879 50%)}
+.sky-swatch{background:linear-gradient(135deg,#587487 50%,#91b8cf 50%)}
+.lilac-swatch{background:linear-gradient(135deg,#6c5e80 50%,#ad9ac8 50%)}
+.blush-swatch{background:linear-gradient(135deg,#795c66 50%,#d49eaa 50%)}
+.pistachio-swatch{background:linear-gradient(135deg,#667653 50%,#a8bd83 50%)}
+.aqua-swatch{background:linear-gradient(135deg,#527674 50%,#88bdb7 50%)}
+.mauve-swatch{background:linear-gradient(135deg,#705d70 50%,#b69ab3 50%)}
+.vanilla-swatch{background:linear-gradient(135deg,#796b58 50%,#c7ad86 50%)}
+.periwinkle-swatch{background:linear-gradient(135deg,#5d6688 50%,#9ba8d2 50%)}
+.graphite-swatch{background:linear-gradient(135deg,#293746 50%,#607d98 50%)}
+.midnight-swatch{background:linear-gradient(135deg,#263653 50%,#718dbb 50%)}
+.emerald-swatch{background:linear-gradient(135deg,#254d3e 50%,#4f9a79 50%)}
+.burgundy-swatch{background:linear-gradient(135deg,#603342 50%,#ad647b 50%)}
+.cobalt-swatch{background:linear-gradient(135deg,#294b78 50%,#4d82c4 50%)}
+
+.theme-settings .hint{margin:0}
+
+/* Pemilih tema visual: kartu palet warna, bukan tombol teks */
+.theme-settings{max-width:none!important;width:100%;box-sizing:border-box;gap:12px!important}
+.theme-settings>label,.theme-settings>#themePicker{display:none!important}
+.theme-palette-grid{
+ display:grid!important;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+ gap:12px!important;width:100%;align-items:stretch
+}
+.theme-palette{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:9px!important;padding:10px!important;min-width:0;min-height:112px;
+ border:1px solid var(--line,#dfe3f1)!important;border-radius:13px!important;
+ background:var(--panel,#fff)!important;color:var(--ink,#202a43)!important;
+ text-align:left!important;cursor:pointer;overflow:hidden;
+ box-shadow:0 2px 7px rgba(25,35,55,.06);
+ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease
+}
+.theme-palette:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(25,35,55,.12)}
+.theme-palette.selected{
+ border:2px solid var(--blue,#6e8ed8)!important;
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--blue,#6e8ed8) 18%,transparent),0 5px 15px rgba(25,35,55,.10)
+}
+.palette-colors{
+ display:grid!important;grid-template-columns:repeat(4,1fr);height:55px;
+ border-radius:8px;overflow:hidden;width:100%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)
+}
+.palette-colors i{display:block!important;width:100%;height:100%;margin:0!important;border:0!important;border-radius:0!important}
+.theme-palette b{font-size:13px!important;line-height:1.25;font-weight:750;white-space:normal}
+.theme-palette small{display:none!important}
+.theme-palette.theme-dark{background:#050505!important;color:#f4f7fb!important;border-color:#30343b!important}
+.theme-palette.theme-futuristic{background:linear-gradient(145deg,#101b30,#080e1d)!important;color:#e8f0ff!important;border-color:#27d9ff!important}
+.theme-palette.theme-dark b{color:#f4f7fb!important}
+.theme-palette.theme-dark .palette-colors{box-shadow:inset 0 0 0 1px #4b5563,0 0 12px rgba(0,229,255,.08)}
+@media(max-width:520px){.theme-palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Kartu tema diperkecil agar seluruh pilihan lebih ringkas */
+.theme-settings{padding:10px!important;gap:8px!important}
+.theme-palette-grid{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))!important;gap:7px!important}
+.theme-palette{padding:7px!important;gap:5px!important;min-height:76px!important;border-radius:9px!important}
+.palette-colors{height:30px!important;border-radius:6px!important}
+.theme-palette b{font-size:11px!important;line-height:1.15!important}
+@media(max-width:520px){.theme-palette-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+</style>
+
+
+<style id="dashboard-compact-layout">
+.dashboard-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.dashboard-slot{min-width:0}
+.dashboard-slot .panel{margin-bottom:0;height:100%}
+.dashboard-slot.slot-1,.dashboard-slot.slot-2,.dashboard-slot.slot-5{grid-column:1/-1}
+.dashboard-slot.slot-3{grid-column:1}
+.dashboard-slot.slot-4{grid-column:2}
+.dashboard-slot.slot-6,.dashboard-slot.slot-8{grid-column:1}
+.dashboard-slot.slot-7,.dashboard-slot.slot-9{grid-column:2}
+.dashboard-slot .tablewrap{max-height:340px;overflow:auto}
+.dashboard-slot .flow{padding:14px;gap:6px}
+.dashboard-slot .step{min-width:100px;padding:10px}
+.dashboard-slot .step strong{font-size:10px}
+.dashboard-slot .step small{font-size:9px}
+@media(max-width:850px){.dashboard-layout{grid-template-columns:1fr}.dashboard-slot.slot-1,.dashboard-slot.slot-2,.dashboard-slot.slot-3,.dashboard-slot.slot-4,.dashboard-slot.slot-5,.dashboard-slot.slot-6,.dashboard-slot.slot-7,.dashboard-slot.slot-8,.dashboard-slot.slot-9{grid-column:1}}
+</style>
+
+<style id="themed-notification-styles">
+#themeNoticeOverlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:18px;background:color-mix(in srgb,var(--navy,#243b70) 38%,transparent);backdrop-filter:blur(5px)}
+#themeNoticeOverlay.open{display:flex}
+#themeNoticeDialog{width:min(440px,100%);background:var(--panel,#fff);color:var(--ink,#23324a);border:1px solid var(--line,#dce4ee);border-radius:18px;box-shadow:0 22px 70px #172b4d35;padding:23px;animation:themeNoticeIn .16s ease-out}
+#themeNoticeDialog h3{margin:0 0 10px;color:var(--navy,#243b70);font-size:18px}
+#themeNoticeDialog p{margin:0;line-height:1.6;color:var(--ink,#23324a);font-size:14px;overflow-wrap:anywhere}
+#themeNoticeDialog .notice-mark{width:38px;height:38px;border-radius:12px;background:var(--theme-secondary,var(--soft,#eaf1ff));color:var(--navy,#243b70);display:grid;place-items:center;font-weight:800;font-size:19px;margin-bottom:14px}
+#themeNoticeDialog .notice-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}
+#themeNoticeDialog button{border:1px solid var(--line,#dce4ee);border-radius:9px;padding:10px 17px;background:var(--panel,#fff);color:var(--navy,#243b70);font:600 13px inherit;cursor:pointer}
+#themeNoticeDialog button.notice-primary{background:var(--blue,#356df3);border-color:var(--blue,#356df3);color:white}
+#themeNoticeDialog button:focus-visible{outline:3px solid color-mix(in srgb,var(--blue,#356df3) 35%,transparent);outline-offset:2px}
+@keyframes themeNoticeIn{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#themeNoticeDialog{animation:none}}
+</style>
+<div id="themeNoticeOverlay" role="presentation" aria-hidden="true"><section id="themeNoticeDialog" role="alertdialog" aria-modal="true" aria-labelledby="themeNoticeTitle" aria-describedby="themeNoticeMessage"><div class="notice-mark" id="themeNoticeMark">✓</div><h3 id="themeNoticeTitle">Informasi</h3><p id="themeNoticeMessage"></p><div class="notice-actions" id="themeNoticeActions"></div></section></div>
+<script id="themed-notification-system">
+(function(){
+ const overlay=document.getElementById('themeNoticeOverlay'),title=document.getElementById('themeNoticeTitle'),message=document.getElementById('themeNoticeMessage'),actions=document.getElementById('themeNoticeActions'),mark=document.getElementById('themeNoticeMark');
+ let resolveCurrent=null;
+ function close(value){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.removeEventListener('keydown',onKey);if(resolveCurrent){const r=resolveCurrent;resolveCurrent=null;r(value)}}
+ function onKey(e){if(e.key==='Escape'){e.preventDefault();close(false)}if(e.key==='Enter'&&actions.querySelector('.notice-primary')){e.preventDefault();actions.querySelector('.notice-primary').click()}}
+ function show(text,confirmMode){if(resolveCurrent)close(false);title.textContent=confirmMode?'Konfirmasi':'Informasi';message.textContent=String(text??'');mark.textContent=confirmMode?'?':'✓';actions.innerHTML='';return new Promise(resolve=>{resolveCurrent=resolve; if(confirmMode){const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Batal';cancel.onclick=()=>close(false);actions.appendChild(cancel)}const ok=document.createElement('button');ok.type='button';ok.className='notice-primary';ok.textContent=confirmMode?'Ya, Lanjutkan':'OK';ok.onclick=()=>close(true);actions.appendChild(ok);overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.addEventListener('keydown',onKey);ok.focus()})}
+ window.showThemeConfirm=text=>show(text,true);
+ window.alert=text=>{show(text,false)};
+ overlay.addEventListener('click',e=>{if(e.target===overlay)close(false)});
+})();
+</script>
+
+<style>
+/* Scrollbar horizontal yang terlihat dan mudah diseret pada semua tabel */
+.tablewrap{max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:auto;scrollbar-color:var(--accent,var(--blue)) #e7eaf0;}
+.tablewrap::-webkit-scrollbar{height:14px;width:14px}
+.tablewrap::-webkit-scrollbar-track{background:#e7eaf0;border-radius:10px}
+.tablewrap::-webkit-scrollbar-thumb{background:var(--accent,var(--blue));border:3px solid #e7eaf0;border-radius:10px;min-width:36px;cursor:grab}
+.tablewrap::-webkit-scrollbar-thumb:active{cursor:grabbing}
+.tablewrap table{width:max-content;min-width:100%}
+.product-context-menu{position:fixed;z-index:30;min-width:178px;padding:5px;background:var(--panel,#fff);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px #172b4d30}
+.product-context-menu[hidden]{display:none}
+.product-context-menu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:7px;background:transparent;color:var(--ink);text-align:left;font:600 12px Arial,sans-serif;cursor:pointer}
+.product-context-menu button:hover{background:var(--soft,var(--bg))}
+.product-context-menu .context-delete{color:var(--accent,var(--red))}
+.product-summary-row{cursor:context-menu}
+@media(max-width:650px){.tablewrap::-webkit-scrollbar{height:12px}}
+</style>
+
+<script id="universal-draggable-table-scrollbar">
+(function(){
+  function enhance(root){
+    (root||document).querySelectorAll('.tablewrap').forEach(function(w){
+      if(w.dataset.customScrollbar==='1')return;
+      w.dataset.customScrollbar='1';
+      var bar=document.createElement('div');
+      bar.className='table-scrollbar';bar.setAttribute('role','scrollbar');
+      bar.setAttribute('aria-label','Geser tabel ke kiri atau kanan');
+      bar.setAttribute('aria-orientation','horizontal');bar.setAttribute('tabindex','0');
+      var thumb=document.createElement('span');thumb.className='table-scrollbar-thumb';thumb.innerHTML='<span class="table-scrollbar-grip" aria-hidden="true">⠿</span>';bar.appendChild(thumb);
+      w.insertAdjacentElement('afterend',bar);
+      function update(){
+        var max=w.scrollWidth-w.clientWidth, ratio=max>0?w.clientWidth/w.scrollWidth:1;
+        bar.hidden=max<=1;
+        thumb.style.width=Math.max(8,ratio*100)+'%';
+        var travel=bar.clientWidth-thumb.offsetWidth;
+        thumb.style.transform='translateX('+(max>0?(w.scrollLeft/max)*travel:0)+'px)';
+        bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax',String(Math.max(0,max)));
+        bar.setAttribute('aria-valuenow',String(Math.round(w.scrollLeft)));
+      }
+      w.addEventListener('scroll',update,{passive:true});
+      var ro=window.ResizeObserver?new ResizeObserver(update):null;
+      if(ro){ro.observe(w);if(w.firstElementChild)ro.observe(w.firstElementChild);}
+      bar.addEventListener('pointerdown',function(e){
+        if(e.button!==0)return;
+        e.preventDefault();
+        var rect=bar.getBoundingClientRect(),travel=bar.clientWidth-thumb.offsetWidth;
+        var startX=e.clientX,startLeft=w.scrollLeft,thumbRect=thumb.getBoundingClientRect();
+        var onThumb=e.clientX>=thumbRect.left&&e.clientX<=thumbRect.right;
+        if(!onThumb){
+          var x=Math.max(0,Math.min(travel,e.clientX-rect.left-thumb.offsetWidth/2));
+          w.scrollLeft=(travel>0?x/travel:0)*(w.scrollWidth-w.clientWidth);
+          startLeft=w.scrollLeft;startX=e.clientX;
+        }
+        bar.setPointerCapture(e.pointerId);
+        function move(ev){var t=bar.clientWidth-thumb.offsetWidth,m=w.scrollWidth-w.clientWidth;if(t>0)w.scrollLeft=startLeft+(ev.clientX-startX)/t*m;}
+        function end(){bar.removeEventListener('pointermove',move);bar.removeEventListener('pointerup',end);bar.removeEventListener('pointercancel',end);update();}
+        bar.addEventListener('pointermove',move);bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);
+      });
+      bar.addEventListener('keydown',function(e){
+        if(e.key==='ArrowLeft'){w.scrollLeft-=80;e.preventDefault();}
+        if(e.key==='ArrowRight'){w.scrollLeft+=80;e.preventDefault();}
+        if(e.key==='Home'){w.scrollLeft=0;e.preventDefault();}
+        if(e.key==='End'){w.scrollLeft=w.scrollWidth;e.preventDefault();}
+      });
+      update();
+    });
+  }
+  function boot(){
+    enhance(document);
+    var mo=new MutationObserver(function(records){records.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('.tablewrap'))enhance(n.parentNode);enhance(n);}});});});
+    mo.observe(document.body,{childList:true,subtree:true});
+    window.refreshTableScrollbars=function(){document.querySelectorAll('.tablewrap').forEach(function(w){w.dataset.customScrollbar='';});enhance(document);};
+    window.addEventListener('resize',function(){document.querySelectorAll('.tablewrap').forEach(function(w){var b=w.nextElementSibling;if(b&&b.classList.contains('table-scrollbar')){var ev=new Event('scroll');w.dispatchEvent(ev);}});});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+
+<script id="table-header-column-resize">
+(function(){
+ const STORAGE_KEY='stabiTrackColumnWidthsV2';
+ function readWidths(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')}catch(e){return {}}}
+ function saveWidths(data){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}catch(e){}}
+ function tableKey(table){
+  const headers=Array.from(table.querySelectorAll('thead tr:first-child th')).map(th=>th.childNodes.length?th.textContent.replace(/\s+/g,' ').trim(): '').join('|');
+  const classes=Array.from(table.classList).sort().join('.');
+  const section=table.closest('.schedule-table')?'schedule':table.closest('.nested-schedule')?'nested':'general';
+  return section+'::'+classes+'::'+headers;
+ }
+ function applyWidths(table,key){
+  const widths=readWidths()[key]; if(!widths)return;
+  let cg=table.querySelector(':scope > colgroup');
+  if(!cg){cg=document.createElement('colgroup');table.insertBefore(cg,table.firstChild)}
+  const count=table.querySelectorAll('thead tr:first-child th').length;
+  while(cg.children.length<count)cg.appendChild(document.createElement('col'));
+  widths.forEach((w,i)=>{if(w&&cg.children[i])cg.children[i].style.width=w+'px'});
+ }
+ function enhance(root){
+  (root||document).querySelectorAll('.tablewrap table').forEach(function(table){
+   const ths=Array.from(table.querySelectorAll('thead tr:first-child th'));
+   if(!ths.length)return;
+   const key=tableKey(table); applyWidths(table,key);
+   let cg=table.querySelector(':scope > colgroup');
+   if(!cg){cg=document.createElement('colgroup');table.insertBefore(cg,table.firstChild)}
+   while(cg.children.length<ths.length)cg.appendChild(document.createElement('col'));
+   ths.forEach(function(th,index){
+    if(th.querySelector('.column-resize-handle'))return;
+    const handle=document.createElement('span');handle.className='column-resize-handle';
+    handle.title='Tarik untuk mengubah lebar kolom';handle.setAttribute('role','separator');handle.setAttribute('aria-orientation','vertical');handle.setAttribute('tabindex','0');
+    handle.setAttribute('aria-label','Ubah lebar kolom '+(th.textContent.trim()||index+1));th.appendChild(handle);
+    function setWidth(width){
+     width=Math.max(58,Math.min(700,Math.round(width)));
+     cg.children[index].style.width=width+'px';
+     const all=readWidths();const current=all[key]||[];current[index]=width;all[key]=current;saveWidths(all);
+    }
+    handle.addEventListener('pointerdown',function(e){
+     if(e.button!==0)return;e.preventDefault();e.stopPropagation();
+     const startX=e.clientX, col=cg.children[index];
+     const startWidth=col.getBoundingClientRect().width||th.getBoundingClientRect().width;
+     document.body.classList.add('column-resizing');
+     function move(ev){setWidth(startWidth+ev.clientX-startX)}
+     function end(){document.body.classList.remove('column-resizing');document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',end);document.removeEventListener('pointercancel',end)}
+     document.addEventListener('pointermove',move);document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+    });
+    handle.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const col=cg.children[index];setWidth((col.getBoundingClientRect().width||th.getBoundingClientRect().width)+(e.key==='ArrowRight'?20:-20))}});
+   });
+  });
+ }
+ function boot(){enhance(document);new MutationObserver(function(records){records.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType===1){enhance(n);if(n.querySelectorAll)enhance(n)}})})}).observe(document.body,{childList:true,subtree:true});window.refreshTableColumnHandles=function(){enhance(document)}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script id="stabitrack-supabase-bridge">
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const CONFIG_KEY='stabiTrackSupabaseConfig';
+  const COLLECTIONS=['schedule','results','agenda','team','workflow','reports','submitTargets'];
+  const EMPTY_DB=()=>({schedule:[],results:[],agenda:[],team:[],workflow:[],reports:[],submitTargets:[]});
+  let client=null,session=null,profile=null,ready=false,remoteSnapshot=new Map(),saveTimer=null,isLoading=false;
+  const cfg=(()=>{try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||'null')}catch(e){return null}})();
+  function message(text,type=''){const el=$('cloudGateMessage');if(el){el.textContent=text;el.className='cloud-message '+type}}
+  function showPanel(which){$('cloudConfigPanel').hidden=which!=='config';$('cloudLoginPanel').hidden=which!=='login'}
+  function validConfig(c){return c&&/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(c.url||'')&&typeof c.anonKey==='string'&&c.anonKey.length>20}
+  function emptyRemote(){const out=EMPTY_DB();remoteSnapshot=new Map();return out}
+  function assignedName(row,collection){
+    const d=row.data||{};
+    if(collection==='workflow')return d.owner||'';
+    if(collection==='reports')return d.author||'';
+    if(collection==='submitTargets')return d.owner||'';
+    return d.analyst||'';
+  }
+  function canEditCollection(collection){return profile?.role==='admin'||['schedule','results','agenda','workflow','reports','submitTargets'].includes(collection)}
+  async function connect(c){
+    if(!window.supabase?.createClient)throw new Error('Library Supabase tidak termuat. Periksa koneksi internet dan muat ulang halaman.');
+    client=window.supabase.createClient(c.url,c.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    const {data,error}=await client.auth.getSession();if(error)throw error;
+    session=data.session||null;
+  }
+  async function getProfile(){
+    if(!session?.user)throw new Error('Sesi login tidak ditemukan.');
+    const {data,error}=await client.from('profiles').select('id,full_name,role,active').eq('id',session.user.id).single();
+    if(error)throw new Error('Profil pengguna belum disiapkan di database. Admin perlu membuat profil dengan role admin/member.');
+    if(!data.active)throw new Error('Akun ini dinonaktifkan. Hubungi Admin.');
+    if(!['admin','member'].includes(data.role))throw new Error('Hak akses akun tidak valid.');
+    profile=data;
+  }
+  async function fetchRemote(){
+    const {data,error}=await client.from('app_records').select('collection,id,data,updated_at,deleted_at');
+    if(error)throw error;
+    const rows=data||[],out=emptyRemote();
+    rows.forEach(row=>{
+      if(row.deleted_at)return;
+      remoteSnapshot.set(row.collection+'::'+row.id,JSON.stringify(row.data));
+      if(COLLECTIONS.includes(row.collection))out[row.collection].push(row.data);
+    });
+    const settingsRow=rows.find(r=>r.collection==='settings'&&r.id==='main'&&!r.deleted_at);
+    return {db:out,settings:settingsRow?.data||null,count:rows.filter(r=>!r.deleted_at).length};
+  }
+  async function writeOne(collection,item){
+    const id=String(item.id);
+    const payload={collection,id,data:item,updated_by:session.user.id,deleted_at:null};
+    const {error}=await client.from('app_records').upsert(payload,{onConflict:'collection,id'});
+    if(error)throw error;
+    remoteSnapshot.set(collection+'::'+id,JSON.stringify(item));
+  }
+  async function syncSettings(settings){
+    if(!ready||profile?.role!=='admin')return;
+    const item={id:'main',...settings};
+    const key='settings::main',serialized=JSON.stringify(item);
+    if(remoteSnapshot.get(key)===serialized)return;
+    const {error}=await client.from('app_records').upsert({collection:'settings',id:'main',data:item,updated_by:session.user.id,deleted_at:null},{onConflict:'collection,id'});
+    if(error)throw error;remoteSnapshot.set(key,serialized);
+  }
+  async function flush(state){
+    if(!ready||isLoading)return;
+    try{
+      for(const collection of COLLECTIONS){
+        if(!canEditCollection(collection))continue;
+        const rows=Array.isArray(state[collection])?state[collection]:[];
+        const currentIds=new Set(rows.map(r=>String(r.id)));
+        for(const item of rows){
+          const key=collection+'::'+String(item.id),serialized=JSON.stringify(item);
+          if(remoteSnapshot.get(key)!==serialized)await writeOne(collection,item);
+        }
+        const deleted=[];
+        for(const key of remoteSnapshot.keys()){
+          if(key.startsWith(collection+'::')){
+            const id=key.slice(collection.length+2);
+            if(!currentIds.has(id))deleted.push(id);
+          }
+        }
+        if(deleted.length){
+          const {error}=await client.from('app_records').delete().eq('collection',collection).in('id',deleted);
+          if(error)throw error;
+          deleted.forEach(id=>remoteSnapshot.delete(collection+'::'+id));
+        }
+      }
+      message('Perubahan berhasil disimpan ke database pusat.','success');
+    }catch(err){console.error('StabiTrack cloud sync:',err);message('Sinkronisasi gagal: '+(err.message||'Periksa koneksi dan hak akses.'),'error')}
+  }
+  async function migrateLocalIfNeeded(remoteCount){
+    if(remoteCount!==0||profile?.role!=='admin')return;
+    const raw=localStorage.getItem('stabiTrackPro');
+    if(!raw)return;
+    const yes=window.confirm('Database pusat masih kosong. Impor data StabiTrack yang tersimpan pada browser komputer ini? Data lokal tidak akan dihapus.');
+    if(!yes)return;
+    let local;
+    try{local=JSON.parse(raw)}catch(e){throw new Error('Data lokal tidak dapat dibaca. Buat backup JSON sebelum melanjutkan.')}
+    for(const collection of COLLECTIONS){
+      const rows=Array.isArray(local[collection])?local[collection]:[];
+      for(const item of rows)await writeOne(collection,item);
+    }
+    let localSettings={};try{localSettings=JSON.parse(localStorage.getItem('stabiTrackSettings')||'{}')}catch(e){}
+    if(Object.keys(localSettings).length)await syncSettings(localSettings);
+    message('Impor data lokal berhasil. Salinan lokal tetap dipertahankan.','success');
+  }
+  async function enterWorkspace(){
+    await getProfile();
+    isLoading=true;
+    const loaded=await fetchRemote();
+    await migrateLocalIfNeeded(loaded.count);
+    const refreshed=await fetchRemote();
+    // Replace in-memory collections only after the remote database has loaded successfully.
+    db=refreshed.db;
+    if(refreshed.settings&&profile.role==='admin'){
+      appSettings={...appSettings,...refreshed.settings};
+      localStorage.setItem('stabiTrackSettings',JSON.stringify(appSettings));
+    }
+    isLoading=false;ready=true;
+    document.body.classList.remove('cloud-locked');
+    $('cloudGate').style.display='none';
+    $('cloudUserLabel').textContent=profile.full_name+' · '+(profile.role==='admin'?'Admin':'Anggota Tim');
+    $('cloudLogoutBtn').hidden=false;
+    $('cloudLogoutBtn').onclick=async()=>{ready=false;await client.auth.signOut();location.reload()};
+    if(profile.role==='member'){
+      document.querySelectorAll('#nav button[data-page="settings"]').forEach(b=>b.style.display='none');
+      document.querySelectorAll('#nav button[data-page="team"]').forEach(b=>b.style.display='none');
+      document.querySelectorAll('#nav button[data-page="help"]').forEach(b=>b.style.display='');
+    }
+    render();
+    client.auth.onAuthStateChange((event,nextSession)=>{
+      if(event==='SIGNED_OUT'){ready=false;location.reload()}
+    });
+  }
+  async function login(email,password){
+    $('cloudLoginSubmit').disabled=true;message('Memeriksa akun dan hak akses…');
+    try{
+      const {data,error}=await client.auth.signInWithPassword({email,password});
+      if(error)throw error;session=data.session;await enterWorkspace();
+    }catch(err){message(err.message||'Login gagal.','error')}
+    finally{$('cloudLoginSubmit').disabled=false}
+  }
+  function init(){
+    if(!validConfig(cfg)){showPanel('config');message('Masukkan konfigurasi Supabase untuk mengaktifkan database bersama.');}
+    else{
+      $('supabaseUrlInput').value=cfg.url;$('supabaseAnonInput').value=cfg.anonKey;
+      connect(cfg).then(async()=>{
+        if(session){await enterWorkspace()}else{showPanel('login');$('cloudProjectStatus').textContent='Proyek Supabase terhubung. Silakan masuk dengan akun yang sudah dibuat Admin.';message('Koneksi berhasil. Menunggu login.','success')}
+      }).catch(err=>{showPanel('config');message(err.message,'error')});
+    }
+    $('saveSupabaseConfig').onclick=()=>{
+      const next={url:$('supabaseUrlInput').value.trim().replace(/\/$/,''),anonKey:$('supabaseAnonInput').value.trim()};
+      if(!validConfig(next)){message('Project URL atau anon/public key belum valid.','error');return}
+      localStorage.setItem(CONFIG_KEY,JSON.stringify(next));location.reload();
+    };
+    $('changeCloudConfig').onclick=()=>{showPanel('config');message('Perbarui konfigurasi proyek Supabase.')};
+    $('cloudLoginForm').onsubmit=e=>{e.preventDefault();if(!client){message('Koneksi Supabase belum siap.','error');return}login($('cloudEmail').value.trim(),$('cloudPassword').value)};
+  }
+  window.stabiCloud={
+    queueSave(state){if(!ready||isLoading)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>flush(state),450)},
+    queueSettings(settings){if(!ready||isLoading||profile?.role!=='admin')return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>syncSettings(settings).catch(e=>message('Gagal menyimpan pengaturan: '+e.message,'error')),450)},
+    get status(){return {ready,role:profile?.role||null,user:profile?.full_name||null}}
+  };
+  init();
+})();
+</script>
+
+</body></html>
+
+<style>
+.schedule-table table{min-width:1050px}
+.schedule-table th,.schedule-table td{padding:8px 9px}
+.schedule-table th{min-width:78px}
+.schedule-table .product-cell{min-width:135px}
+.schedule-table td:nth-child(1),.schedule-table th:nth-child(1){min-width:34px;width:34px}
+.schedule-table td:nth-child(7),.schedule-table td:nth-child(8){white-space:nowrap;min-width:105px}
+</style>
